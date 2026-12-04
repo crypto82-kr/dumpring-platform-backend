@@ -35,6 +35,9 @@ import { OwnerNoticeManagement } from "@/components/views/owner/OwnerNoticeManag
 import { OwnerOperationStatistics } from "@/components/views/owner/OwnerOperationStatistics";
 import OwnerMyPage from "@/components/views/owner/OwnerMyPage";
 import { DeveloperDashboard } from "@/components/views/developer/DeveloperDashboard";
+import { DriverDispatchView } from "@/components/views/driver/DriverDispatchView";
+import { DriverHistoryView } from "@/components/views/driver/DriverHistoryView";
+import { DriverVehicleView } from "@/components/views/driver/DriverVehicleView";
 
 import { getApiBaseUrl } from "@/utils/api";
 import { formatToKSTDateString } from "@/utils/date";
@@ -1558,16 +1561,18 @@ export default function Home() {
     (user.role === "site_manager" || user.role === "site_worker") &&
     (activePath === "/site" || activePath === "");
 
+  const isDriverRole = user.role === "driver";
+
   return (
-    <div className={isSiteFullScreenWallboard ? "w-full h-screen overflow-hidden bg-[#060a12]" : "p-8 max-w-7xl mx-auto space-y-8"}>
-      {/* Header with Title & breadcrumbs (풀스크린 관제 대시보드일 때는 상단 메뉴명 헤더 완전히 숨김) */}
-      {!isSiteFullScreenWallboard && (
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-900 pb-6">
+    <div className={isSiteFullScreenWallboard ? "w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#060a12]" : "p-4 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 md:space-y-8"}>
+      {/* Header with Title & breadcrumbs (풀스크린 관제 대시보드 및 기사 모바일 홈일 때는 상단 콘솔 헤더 숨김) */}
+      {!isSiteFullScreenWallboard && !isDriverRole && (
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 border-b border-slate-900 pb-4 md:pb-6">
           <div>
-            <div className="text-xs font-bold text-blue-600/80 tracking-widest uppercase mb-1">
+            <div className="text-[11px] font-bold text-blue-600/80 tracking-widest uppercase mb-1">
               DUMPRING ADMIN PORTAL
             </div>
-            <h1 className="text-3xl font-black text-slate-900 flex items-center gap-2 tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 flex items-center gap-2 tracking-tight">
               통합 관리 콘솔
             </h1>
             <p className="text-xs text-slate-500 mt-1.5">
@@ -1908,6 +1913,17 @@ export default function Home() {
             ownerBroadcastSuccess={ownerBroadcastSuccess}
             setOwnerBroadcastSuccess={setOwnerBroadcastSuccess}
           />
+        )
+      )}
+      {user.role === "driver" && (
+        activePath === "/driver/jobs" ? (
+          <DriverDispatchView mode="jobs" setActivePath={setActivePath} />
+        ) : activePath === "/driver/history" ? (
+          <DriverHistoryView />
+        ) : activePath === "/driver/vehicle" ? (
+          <DriverVehicleView />
+        ) : (
+          <DriverDispatchView mode="home" setActivePath={setActivePath} />
         )
       )}
       {user.role === "developer" && (

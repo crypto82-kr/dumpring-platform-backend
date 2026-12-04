@@ -123,6 +123,12 @@ const menuByRole: Record<UserRole, MenuItem[]> = {
     { title: "매출 및 운반 정산", icon: DollarSign, path: "/owner/revenues" },
     // { title: "마이페이지", icon: User, path: "/owner/mypage" },
   ],
+  driver: [
+    { title: "운행 홈", icon: LayoutDashboard, path: "/driver" },
+    { title: "배차 오더 찾기", icon: MapPin, path: "/driver/jobs" },
+    { title: "운행 이력 및 수익", icon: FileText, path: "/driver/history" },
+    { title: "내 차량 관리", icon: Truck, path: "/driver/vehicle" },
+  ],
 };
 
 export default function Sidebar() {

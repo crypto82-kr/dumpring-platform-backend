@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'dart:ui';
 import 'screens/login_screen.dart'; // 로그인 화면 임포트
+import 'screens/hybrid_webview_screen.dart'; // 하이브리드 WebView 껍데기 화면
 import 'sdui/sdui_service.dart'; // SDUI 서비스 임포트
 import 'sdui/driver_overlay_meter.dart';
 
@@ -24,10 +26,10 @@ void main() {
 class WebScrollBehavior extends MaterialScrollBehavior {
   @override
   Set<PointerDeviceKind> get dragDevices => {
-        PointerDeviceKind.touch,
-        PointerDeviceKind.mouse,
-        PointerDeviceKind.trackpad,
-      };
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+  };
 }
 
 // 데스크톱 브라우저 환경에서 앱을 모바일 프레임 내부로 보기 좋게 격리하는 래퍼 클래스
@@ -59,10 +61,7 @@ class WebFrameWrapper extends StatelessWidget {
                 offset: const Offset(0, 12),
               ),
             ],
-            border: Border.all(
-              color: const Color(0xFF334155),
-              width: 8,
-            ),
+            border: Border.all(color: const Color(0xFF334155), width: 8),
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(24),
@@ -87,7 +86,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return WebFrameWrapper(child: child ?? const SizedBox());
       },
-      home: const LoginScreen(), // 첫 스크린으로 로그인 화면 출력
+      home: kIsWeb ? const LoginScreen() : const HybridWebViewScreen(), // 모바일 앱은 하이브리드 WebView 껍데기 실행
     );
   }
 }

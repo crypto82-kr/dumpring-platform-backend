@@ -3,6 +3,8 @@
 import React from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import Sidebar from "./Sidebar";
+import MobileHeader from "./MobileHeader";
+import MobileBottomNav from "./MobileBottomNav";
 import LoginScreen from "../auth/LoginScreen";
 import ApprovalRequestScreen from "../auth/ApprovalRequestScreen";
 
@@ -43,7 +45,7 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
 
   if (isFullScreenDashboard) {
     return (
-      <div className="relative w-screen h-screen overflow-hidden bg-[#060a12]">
+      <div className="relative w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#060a12]">
         {/* 좌측 슬라이드 메뉴 드로어 (대시보드에서 메뉴 호출 시에만 오버레이로 표시) */}
         {isDrawerOpen && (
           <div className="fixed inset-0 z-50 flex">
@@ -58,22 +60,42 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
         )}
 
         {/* Full-Screen Wallboard Content */}
-        <main className="w-full h-full overflow-hidden bg-[#060a12]">
+        <main className="w-full min-h-screen md:h-full md:overflow-hidden pb-20 md:pb-0 bg-[#060a12]">
           {children}
         </main>
+        <MobileBottomNav />
       </div>
     );
   }
 
   return (
-    <div className="flex w-full min-h-screen">
-      {/* Sidebar */}
-      <Sidebar />
-      
+    <div className="flex w-full min-h-screen overflow-x-hidden">
+      {/* Desktop Sidebar */}
+      <div className="hidden md:block shrink-0">
+        <Sidebar />
+      </div>
+
+      {/* Mobile Slide-over Drawer */}
+      {isDrawerOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+            onClick={() => setIsDrawerOpen(false)}
+          />
+          <div className="relative z-10 h-full shadow-2xl animate-fadeIn">
+            <Sidebar />
+          </div>
+        </div>
+      )}
+
       {/* Main Content Area */}
-      <main className="flex-1 bg-gray-50 dark:bg-gray-900 overflow-y-auto">
-        {children}
-      </main>
+      <div className="flex-1 flex flex-col min-w-0 bg-gray-50 dark:bg-gray-900">
+        <MobileHeader />
+        <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
+          {children}
+        </main>
+        <MobileBottomNav />
+      </div>
     </div>
   );
 }

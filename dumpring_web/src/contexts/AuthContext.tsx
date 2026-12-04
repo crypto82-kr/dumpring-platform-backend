@@ -1,8 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { syncAuthToNative, logoutNative } from "@/utils/nativeBridge";
 
-export type UserRole = "site_manager" | "site_worker" | "dropoff_manager" | "platform_admin" | "developer" | "owner";
+export type UserRole = "site_manager" | "site_worker" | "dropoff_manager" | "platform_admin" | "developer" | "owner" | "driver";
 
 export interface UserProfile {
   id: string;
@@ -30,6 +31,7 @@ const roleNames: Record<UserRole, string> = {
   site_worker: "현장 담당자",
   dropoff_manager: "하차지 관리자",
   owner: "차주 / 운송사",
+  driver: "덤프 기사",
   developer: "시스템 개발자",
 };
 
@@ -61,6 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       site_worker: "/site",
       dropoff_manager: "/dropoff",
       owner: "/owner",
+      driver: "/driver",
       developer: "/dev",
     };
     setActivePath(defaultPaths[role] || "/");
@@ -82,13 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } else if (userData.is_owner) {
       role = "owner";
     } else if (userData.is_driver) {
-      // 기사는 모바일 앱 전용 사용자이므로 웹 로그인 차단
-      localStorage.removeItem("accessToken");
-      sessionStorage.removeItem("dumpring_token");
-      localStorage.removeItem("userData");
-      localStorage.removeItem("userProfile");
-      setUser(null);
-      throw new Error("기사님은 덤프링 모바일 앱을 이용해 주세요. (웹 대시보드는 차주/운송사 및 관리자 전용입니다)");
+      role = "driver";
     }
 
     // 보안 강화: 유효한 서비스 이용 권한이 할당되지 않은 경우 접속 엄격 차단
@@ -104,6 +101,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("accessToken", token);
     sessionStorage.setItem("dumpring_token", token);
     localStorage.setItem("userData", JSON.stringify(userData));
+    syncAuthToNative(token, userData);
 
     const profile: UserProfile = {
       id: String(userData.id) || `usr_${Math.floor(10000 + Math.random() * 90000)}`,
@@ -122,6 +120,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       site_worker: "/site",
       dropoff_manager: "/dropoff",
       owner: "/owner",
+      driver: "/driver",
       developer: "/dev",
     };
 
@@ -144,6 +143,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           site_worker: "/site",
           dropoff_manager: "/dropoff",
           owner: "/owner",
+          driver: "/driver",
           developer: "/dev",
         };
         const savedPath = sessionStorage.getItem("dumpring_active_path");
@@ -167,6 +167,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = () => {
+    logoutNative();
     localStorage.removeItem("accessToken");
     sessionStorage.removeItem("dumpring_token");
     sessionStorage.removeItem("dumpring_active_path");
