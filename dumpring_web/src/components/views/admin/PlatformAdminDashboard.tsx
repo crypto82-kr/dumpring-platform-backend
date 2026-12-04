@@ -301,7 +301,7 @@ export function PlatformAdminDashboard({
     return (
       <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
               ⚠️ 가입 심사 반려 사유 입력
             </h3>
@@ -625,7 +625,7 @@ export function PlatformAdminDashboard({
               <div className="space-y-4 flex-1 flex flex-col justify-between">
                 {/* Document Header, Tabs & Upload State */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2.5">
                     <span className="text-sm font-black text-slate-800">심사 대상: {selectedDriverForVerify.name}</span>
                     <span className="text-[10px] text-blue-605 font-bold bg-blue-55/20 px-2 py-0.5 rounded border border-blue-200">
                       필수 서류 다중 검증
@@ -706,7 +706,7 @@ export function PlatformAdminDashboard({
                         transform: `translate(${panX}px, ${panY}px) scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: isDragging ? "none" : "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-gradient-to-br from-amber-50 to-slate-100 border border-slate-350 p-3 shadow-2xl flex flex-col justify-between text-[9px] font-sans relative flex-shrink-0"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-gradient-to-br from-amber-50 to-slate-100 border border-slate-350 p-3 shadow-2xl flex flex-col justify-between text-[9px] font-sans relative flex-shrink-0"
                     >
                       <div className="flex justify-between items-start border-b border-slate-300 pb-1">
                         <span className="font-black text-slate-700 tracking-wider">자동차운전면허증</span>
@@ -738,7 +738,7 @@ export function PlatformAdminDashboard({
                         transform: `translate(${panX}px, ${panY}px) scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: isDragging ? "none" : "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 p-3 shadow-2xl flex flex-col justify-between text-[9px] font-sans relative flex-shrink-0 text-slate-300"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 p-3 shadow-2xl flex flex-col justify-between text-[9px] font-sans relative flex-shrink-0 text-slate-300"
                     >
                       <div className="flex justify-between items-start border-b border-slate-700 pb-1">
                         <span className="font-black text-amber-400 tracking-wider">화물운송종사자 자격증</span>
@@ -922,7 +922,7 @@ export function PlatformAdminDashboard({
               <div className="space-y-4 flex-1 flex flex-col justify-between">
                 {/* Document Header, Tabs & Upload State */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2.5">
                     <span className="text-sm font-black text-slate-800">심사 대상: {selectedOwnerForVerify.name}</span>
                     <span className="text-[10px] text-blue-605 font-bold bg-blue-55/20 px-2 py-0.5 rounded border border-blue-200">
                       B2B 운송사 서류 다중 검증
@@ -996,7 +996,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-white border-2 border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-900"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-white border-2 border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-900"
                     >
                       <div className="text-center font-bold text-xs border-b-2 border-double border-slate-900 pb-1 tracking-widest">
                         사 업 자 등 록 증
@@ -1022,9 +1022,9 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-teal-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-800"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-teal-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-800"
                     >
-                      <div className="flex justify-between items-center border-b border-teal-200 pb-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-teal-200 pb-1">
                         <span className="font-black text-teal-800 text-xs">영업용 화물 자동차 일괄공제증서</span>
                         <span className="text-[7px] text-teal-600 font-bold font-mono">No. 2026-9871A</span>
                       </div>
@@ -1197,7 +1197,7 @@ export function PlatformAdminDashboard({
               <div className="space-y-4 flex-1 flex flex-col justify-between">
                 {/* Document Header, Tabs & Upload State */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2.5">
                     <span className="text-sm font-black text-slate-800">심사 대상: {selectedSiteForVerify.name}</span>
                     <span className="text-[10px] text-blue-605 font-bold bg-blue-50/50 px-2 py-0.5 rounded border border-blue-200">
                       건설 현장 인허가 서류 검증
@@ -1308,7 +1308,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-amber-50/60 border-2 border-amber-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-amber-50/60 border-2 border-amber-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
                     >
                       <div className="text-center font-bold text-xs border-b border-amber-400 pb-1 text-amber-800">
                         사업자등록증
@@ -1331,7 +1331,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-white border border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-800"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-white border border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-800"
                     >
                       <div className="text-center font-bold text-xs border-b-2 border-double border-slate-900 pb-1">
                         민간건설공사 표준도급계약서
@@ -1355,7 +1355,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-blue-50/60 border-2 border-blue-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-blue-50/60 border-2 border-blue-300 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
                     >
                       <div className="text-center font-bold text-xs border-b border-blue-400 pb-1 text-blue-800">
                         예금거래통장 사본
@@ -1528,7 +1528,7 @@ export function PlatformAdminDashboard({
               <div className="space-y-4 flex-1 flex flex-col justify-between">
                 {/* Document Header, Tabs & Upload State */}
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2.5">
                     <span className="text-sm font-black text-slate-800">심사 대상: {selectedDropoffForVerify.name}</span>
                     <span className="text-[10px] text-blue-605 font-bold bg-blue-55/20 px-2 py-0.5 rounded border border-blue-200">
                       사토장 인허가 및 용량 다중 검증
@@ -1630,7 +1630,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-gradient-to-br from-green-50/80 to-emerald-50 border-2 border-emerald-450 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-gradient-to-br from-green-50/80 to-emerald-50 border-2 border-emerald-450 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-sans relative flex-shrink-0 text-slate-900"
                     >
                       <div className="text-center font-bold text-xs border-b border-emerald-400 pb-1 text-emerald-800">
                         개 발 행 위 허 가 필 증
@@ -1654,7 +1654,7 @@ export function PlatformAdminDashboard({
                         transform: `scale(${verifyZoom}) rotate(${verifyRotate}deg)`,
                         transition: "transform 0.15s ease"
                       }}
-                      className="w-72 h-44 rounded-xl bg-white border border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-800"
+                      className="w-full sm:w-72 h-44 rounded-xl bg-white border border-slate-800 p-3 shadow-2xl flex flex-col justify-between text-[8px] font-serif relative flex-shrink-0 text-slate-800"
                     >
                       <div className="text-center font-bold text-xs border-b-2 border-double border-slate-900 pb-1">
                         토 지 사 용 승 낙 서
@@ -1865,7 +1865,7 @@ export function PlatformAdminDashboard({
 
         {boardActiveTab === "inquiry" && (
           <div className="space-y-4 animate-fadeIn">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <h3 className="text-sm font-extrabold text-slate-805">📥 1:1 상담 문의</h3>
               <div className="flex gap-1">
                 {(["전체", "대기 중", "답변 완료"] as const).map(filter => (

@@ -215,7 +215,7 @@ export default function SiteWorkerManagement({ registeredSiteList = [] }: SiteWo
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Header Section */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">현장담당자 인원 관리</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -317,7 +317,7 @@ export default function SiteWorkerManagement({ registeredSiteList = [] }: SiteWo
         <div className="lg:col-span-2 space-y-6">
           {selectedWorker ? (
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5">
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">[{selectedWorker.name}] 현장담당자 인적사항 상세</h3>
                   <p className="text-[11px] text-slate-500 mt-0.5">인원 ID: EMP-00{selectedWorker.id}</p>

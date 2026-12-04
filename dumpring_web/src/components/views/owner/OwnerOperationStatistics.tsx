@@ -770,7 +770,7 @@ export function OwnerOperationStatistics({ setActivePath }: OwnerOperationStatis
         <div className="lg:col-span-5 space-y-6">
           {/* 차트 A: 기간별 운행/매출 추이 (혼합형 바/라인 차트) */}
           <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
               <div>
                 <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                   <BarChart3 className="w-4 h-4 text-blue-600" />
@@ -828,7 +828,7 @@ export function OwnerOperationStatistics({ setActivePath }: OwnerOperationStatis
 
           {/* 차트 B: [상/하차지]별 비중 (도넛형) */}
           <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
               <div>
                 <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                   <PieChart className="w-4 h-4 text-emerald-600" />
@@ -1142,7 +1142,7 @@ export function OwnerOperationStatistics({ setActivePath }: OwnerOperationStatis
           <img
             src={hoverImage.url}
             alt="증빙 미리보기"
-            className="w-48 h-48 object-cover rounded-lg"
+            className="w-full sm:w-48 h-48 object-cover rounded-lg"
           />
           <p className="text-[10px] font-bold text-center text-slate-500 mt-1">
             클릭하여 원본 확대 보기

@@ -45,12 +45,12 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
 
   if (isFullScreenDashboard) {
     return (
-      <div className="relative w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#060a12]">
+      <div className="relative w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-slate-50">
         {/* 좌측 슬라이드 메뉴 드로어 (대시보드에서 메뉴 호출 시에만 오버레이로 표시) */}
         {isDrawerOpen && (
           <div className="fixed inset-0 z-50 flex">
             <div
-              className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity"
+              className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"
               onClick={() => setIsDrawerOpen(false)}
             />
             <div className="relative z-10 h-full shadow-2xl animate-fadeIn">
@@ -60,7 +60,7 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
         )}
 
         {/* Full-Screen Wallboard Content */}
-        <main className="w-full min-h-screen md:h-full md:overflow-hidden pb-20 md:pb-0 bg-[#060a12]">
+        <main className="w-full min-h-screen md:h-full md:overflow-hidden pb-20 md:pb-0 bg-slate-50">
           {children}
         </main>
         <MobileBottomNav />

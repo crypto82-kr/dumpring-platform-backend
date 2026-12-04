@@ -202,22 +202,33 @@ export default function SiteDispatchStatusManagement({
     }
   }, [activeSelectedId, fetchTickets]);
 
-  // 2. 30초 주기 실시간 자동 갱신 (배차 오더 목록 + 선택된 오더의 기사 티켓 상태)
+  // 최신 콜백 및 선택 오더 ID를 ref에 보관해 리렌더링 시 타이머가 초기화되지 않도록 방지
+  const autoRefreshRef = useRef({ activeSelectedId, fetchDispatchRequests, fetchTickets });
+  autoRefreshRef.current = { activeSelectedId, fetchDispatchRequests, fetchTickets };
+
+  // 2. 20초 주기 실시간 자동 갱신 (배차 오더 목록 + 선택된 오더의 기사 티켓 상태)
   useEffect(() => {
     const timer = setInterval(() => {
+      const {
+        activeSelectedId: currentSelectedId,
+        fetchDispatchRequests: currentFetchRequests,
+        fetchTickets: currentFetchTickets,
+      } = autoRefreshRef.current;
+
       // 배차 오더 목록 백그라운드 갱신
-      if (fetchDispatchRequests) {
-        fetchDispatchRequests().catch(() => {});
+      if (currentFetchRequests) {
+        currentFetchRequests().catch(() => {});
       }
       // 현재 선택된 오더의 기사 티켓 백그라운드 갱신 (스피너 없이 부드럽게 갱신)
-      const validJobId = Number(activeSelectedId);
+      const validJobId = Number(currentSelectedId);
       if (validJobId) {
-        fetchTickets(validJobId, false);
+        currentFetchTickets(validJobId, false);
       }
-    }, 30000);
+      setLastRefreshedAt(new Date());
+    }, 20000);
 
     return () => clearInterval(timer);
-  }, [activeSelectedId, fetchDispatchRequests, fetchTickets]);
+  }, []);
 
   // 수동 즉시 새로고침 버튼 핸들러
   const handleManualRefresh = async () => {
@@ -396,7 +407,7 @@ export default function SiteDispatchStatusManagement({
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <span className="text-[11px] font-medium text-slate-400">
-            30초 자동 갱신 중 ({lastRefreshedAt.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })})
+            20초 자동 갱신 중 ({lastRefreshedAt.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit" })})
           </span>
           <button
             type="button"
@@ -600,7 +611,7 @@ export default function SiteDispatchStatusManagement({
 
           {/* Bottom Full-Width Section: Driver Application & Approval Table (콜 수신 기사 명단) */}
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h4 className="font-extrabold text-sm text-slate-900">
                   배차 신청 기사 목록 및 진출입 관제
@@ -855,7 +866,7 @@ export default function SiteDispatchStatusManagement({
       {mounted && isRejectModalOpen && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-scaleUp p-6 space-y-4 my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <h3 className="font-extrabold text-sm text-slate-900">하차지 매칭 반려 사유 입력</h3>
               <button
                 type="button"
@@ -927,7 +938,7 @@ export default function SiteDispatchStatusManagement({
       {mounted && approvalModalTicket && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-scaleUp p-6 space-y-4 my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-black">
                   <CheckCircle2 className="w-5 h-5" />
@@ -1055,7 +1066,7 @@ export default function SiteDispatchStatusManagement({
       {mounted && changeDropoffModalTicket && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto animate-scaleUp p-6 space-y-4 my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 font-black">
                   <MapPin className="w-5 h-5" />

@@ -382,7 +382,7 @@ export default function DropoffTaxInvoiceManagement({
                 placeholder="상차지 / 건설사명 검색"
                 value={searchKeyword}
                 onChange={(e) => setSearchKeyword(e.target.value)}
-                className="pl-8 pr-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none w-48"
+                className="pl-8 pr-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none w-full sm:w-48"
               />
             </div>
             <button

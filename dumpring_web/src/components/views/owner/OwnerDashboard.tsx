@@ -47,7 +47,7 @@ export function OwnerDashboard({
         {/* Quick Schedule summary & Fleet Operational statistics */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 shadow-xl">
-            <div className="flex justify-between items-center border-b border-slate-200 pb-3 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3 mb-4">
               <div>
                 <h3 className="font-extrabold text-base text-slate-800">소속 차량 운행 트렌드</h3>
                 <p className="text-xs text-slate-500">주간 배차 실적 시계열</p>

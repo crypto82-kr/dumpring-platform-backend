@@ -15,7 +15,7 @@ export default function DropoffStatsManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">하차지 정보 통계</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -93,7 +93,7 @@ export default function DropoffStatsManagement({
       {/* Chart Visualizations (Mock Visual Blocks) */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-          <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-blue-600" />
               일자별 덤프트럭 반입 통계 추이
@@ -128,7 +128,7 @@ export default function DropoffStatsManagement({
         </div>
 
         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-          <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <h4 className="font-extrabold text-sm text-slate-900 flex items-center gap-2">
               <PieChart className="w-4 h-4 text-emerald-600" />
               반입 토사 종류별 비중 분석

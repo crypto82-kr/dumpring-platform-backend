@@ -326,7 +326,7 @@ export default function SiteSafetyManagement({
 
       {/* 2. 안전 공지 작성 패널 */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-black">
               <ShieldCheck className="w-4 h-4 text-amber-600" />

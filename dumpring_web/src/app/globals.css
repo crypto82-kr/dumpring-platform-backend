@@ -196,7 +196,19 @@
   animation: fadeIn 0.25s ease-out forwards;
 }
 
-/* Mobile Responsive & WebView Safety */
+/* 어드민 테이블 내 상태 태그(뱃지)·버튼·헤더 줄바꿈/찌그러짐 전역 원천 방지 */
+table th,
+table td button,
+table td span[class*="rounded"] {
+  white-space: nowrap;
+}
+table td span[class*="rounded"] {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Mobile Responsive & WebView Safety (이중 스크롤 방지를 위해 table display:block 제거, 바깥 overflow-x-auto만 사용) */
 @media (max-width: 767px) {
   html,
   body {
@@ -205,11 +217,27 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Prevent wide tables from blowing out mobile viewport */
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+  /* 모바일에서 고정폭 검색창/셀렉트박스가 화면 밖으로 삐져나가는 현상 전역 차단 */
+  main input[type="text"],
+  main input[type="search"],
+  main input[type="month"],
+  main input[type="date"] {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  main select {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* 모바일에서 긴 버튼이 부모 컨테이너를 뚫고 넘치거나 글자가 2줄로 꺾이는 현상 방지 */
+  main button {
+    max-width: 100%;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }

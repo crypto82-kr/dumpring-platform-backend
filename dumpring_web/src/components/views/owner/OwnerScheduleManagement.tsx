@@ -241,7 +241,7 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
   const todayStr = `${currentYear}-${String(currentMonth).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
   return (
-    <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-6 animate-fadeIn">
+    <div className="p-3 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5 sm:space-y-6 animate-fadeIn">
       {/* 1. 상단 타이틀 & 뒤로가기 */}
       <div className="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
         <div>
@@ -266,13 +266,6 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-blue-600" : ""}`} />
             <span className="hidden sm:inline">새로고침</span>
-          </button>
-          <button 
-            type="button"
-            onClick={() => setActivePath("/owner")} 
-            className="px-3.5 py-2 text-xs bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 rounded-xl active:scale-95 transition-all"
-          >
-            ← 대시보드로 돌아가기
           </button>
         </div>
       </div>
@@ -391,18 +384,18 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
         </div>
 
         {/* 오늘 버튼 및 범례(Legend) */}
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-3 text-[10px] font-bold text-slate-500">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 text-[10px] font-bold text-slate-500 whitespace-nowrap">
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
               운행 완료
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block animate-pulse"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block animate-pulse shrink-0"></span>
               운행 진행 중
             </span>
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block shrink-0"></span>
               배차 대기
             </span>
           </div>
@@ -410,7 +403,7 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
           <button
             type="button"
             onClick={handleGoToday}
-            className="px-3 py-1.5 bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 rounded-xl text-xs font-extrabold active:scale-95 transition-all shadow-sm"
+            className="px-3 py-1.5 bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 rounded-xl text-xs font-extrabold active:scale-95 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
             오늘({currentMonth}월 {today.getDate()}일)
           </button>
@@ -420,14 +413,14 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
       {/* 4. 월간 달력 그리드 (Monthly Calendar Grid) */}
       <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
         {/* 요일 헤더 */}
-        <div className="grid grid-cols-7 bg-slate-100/80 border-b border-slate-200 text-center py-2.5 text-xs font-black text-slate-600">
-          <div className="text-rose-600">일 (SUN)</div>
-          <div>월 (MON)</div>
-          <div>화 (TUE)</div>
-          <div>수 (WED)</div>
-          <div>목 (THU)</div>
-          <div>금 (FRI)</div>
-          <div className="text-blue-600">토 (SAT)</div>
+        <div className="grid grid-cols-7 bg-slate-100/80 border-b border-slate-200 text-center py-2 sm:py-2.5 text-xs font-black text-slate-600">
+          <div className="text-rose-600">일<span className="hidden sm:inline"> (SUN)</span></div>
+          <div>월<span className="hidden sm:inline"> (MON)</span></div>
+          <div>화<span className="hidden sm:inline"> (TUE)</span></div>
+          <div>수<span className="hidden sm:inline"> (WED)</span></div>
+          <div>목<span className="hidden sm:inline"> (THU)</span></div>
+          <div>금<span className="hidden sm:inline"> (FRI)</span></div>
+          <div className="text-blue-600">토<span className="hidden sm:inline"> (SAT)</span></div>
         </div>
 
         {/* 날짜 셀 그리드 */}
@@ -435,7 +428,7 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
           {calendarDays.map((item, idx) => {
             if (item.type === "blank") {
               return (
-                <div key={item.id} className="min-h-[105px] bg-slate-50/50 p-2 border-slate-100"></div>
+                <div key={item.id} className="min-h-[68px] sm:min-h-[105px] bg-slate-50/50 p-1 sm:p-2 border-slate-100"></div>
               );
             }
 
@@ -448,14 +441,14 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
               <div
                 key={dayData.date}
                 onClick={() => setSelectedDayData(dayData)}
-                className={`min-h-[105px] p-2 transition-all flex flex-col justify-between cursor-pointer group hover:bg-blue-50/40 relative ${
+                className={`min-h-[68px] sm:min-h-[105px] p-1 sm:p-2 transition-all flex flex-col justify-between cursor-pointer group hover:bg-blue-50/40 relative overflow-hidden ${
                   isToday ? "bg-blue-50/20 font-black ring-1 ring-inset ring-blue-400" : "bg-white"
                 }`}
               >
                 {/* 상단 날짜 및 뱃지 */}
-                <div className="flex justify-between items-start">
+                <div className="flex flex-col sm:flex-row items-center sm:justify-between sm:items-start gap-0.5">
                   <span
-                    className={`text-xs font-bold rounded-lg px-1.5 py-0.5 ${
+                    className={`text-[11px] sm:text-xs font-bold rounded-lg px-1.5 py-0.5 leading-none ${
                       isToday
                         ? "bg-blue-600 text-white shadow-sm"
                         : dayOfWeek === 0
@@ -469,14 +462,32 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
                   </span>
 
                   {hasDispatches && (
-                    <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-900 text-white shadow-xs">
+                    <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-900 text-white shadow-xs whitespace-nowrap leading-none">
                       {dayData.total_count}대
                     </span>
                   )}
                 </div>
 
-                {/* 중앙 기사 요약: 1명이면 "홍길동", 2명 이상이면 "홍길동 외 N명" */}
-                <div className="my-1.5 flex-1 flex flex-col justify-center">
+                {/* 모바일 전용 컴팩트 상태 표시 (점 + 건수) */}
+                {hasDispatches && (
+                  <div className="flex sm:hidden items-center justify-center gap-1 mt-1">
+                    {dayData.completed_count > 0 && (
+                      <span className="inline-flex items-center gap-0.5 text-[9px] font-extrabold text-emerald-600">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        {dayData.completed_count}
+                      </span>
+                    )}
+                    {dayData.in_progress_count > 0 && (
+                      <span className="inline-flex items-center gap-0.5 text-[9px] font-extrabold text-blue-600">
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                        {dayData.in_progress_count}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* 데스크톱 중앙 기사 요약: 1명이면 "홍길동", 2명 이상이면 "홍길동 외 N명" */}
+                <div className="hidden sm:flex my-1.5 flex-1 flex-col justify-center">
                   {hasDispatches ? (
                     (() => {
                       // 고유 기사 목록 추출
@@ -509,11 +520,11 @@ export function OwnerScheduleManagement({ setActivePath }: OwnerScheduleManageme
                   )}
                 </div>
 
-                {/* 하단 진행상태 요약 */}
+                {/* 데스크톱 하단 진행상태 요약 */}
                 {hasDispatches && (
-                  <div className="flex items-center justify-between text-[9px] font-bold pt-1 border-t border-slate-100">
-                    <span className="text-slate-500 font-mono">총 {dayData.total_count}건</span>
-                    <div className="flex gap-1.5">
+                  <div className="hidden sm:flex items-center justify-between text-[9px] font-bold pt-1 border-t border-slate-100">
+                    <span className="text-slate-500 font-mono whitespace-nowrap">총 {dayData.total_count}건</span>
+                    <div className="flex gap-1.5 whitespace-nowrap">
                       {dayData.completed_count > 0 && (
                         <span className="text-emerald-600">완료 {dayData.completed_count}</span>
                       )}

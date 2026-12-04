@@ -283,7 +283,7 @@ export function PlatformAdminFeeManagement({ setActivePath }: PlatformAdminFeeMa
           
           {/* 1. 톤수별 기본단가 조율 */}
           <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
                 <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   1. 등록된 톤수별 공통코드 및 기본단가 (TONNAGE_TARIFF)

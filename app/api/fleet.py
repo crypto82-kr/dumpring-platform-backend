@@ -175,18 +175,40 @@ class CarResponse(BaseModel):
 @router.get(
     "/my-cars",
     response_model=List[CarResponse],
-    summary="차주 사장님이 등록한 차량 목록 조회"
+    summary="차주 보유 차량 또는 기사 배정 차량 목록 조회"
 )
 async def get_my_cars(
     db: AsyncSession = Depends(get_db),
-    current_owner: User = Depends(get_current_owner)
+    current_user: User = Depends(get_current_user)
 ):
-    car_query = select(Car).where(
-        Car.owner_id == current_owner.id,
-        Car.is_deleted == False
-    )
-    car_result = await db.execute(car_query)
-    cars = car_result.scalars().all()
+    if not (getattr(current_user, "is_owner", False) or getattr(current_user, "is_driver", False)):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="차주 또는 기사 권한을 소지한 회원만 이용할 수 있는 기능입니다."
+        )
+
+    cars = []
+    if getattr(current_user, "is_owner", False):
+        car_query = select(Car).where(
+            Car.owner_id == current_user.id,
+            Car.is_deleted == False
+        )
+        car_result = await db.execute(car_query)
+        cars = list(car_result.scalars().all())
+    else:
+        # 기사 단독 계정: 본인에게 배정된 차량 조회
+        drv_res = await db.execute(
+            select(Driver).where(Driver.user_id == current_user.id)
+        )
+        driver_rows = drv_res.scalars().all()
+        assigned_car_ids = [d.current_car_id for d in driver_rows if d.current_car_id]
+        if assigned_car_ids:
+            car_query = select(Car).where(
+                Car.id.in_(assigned_car_ids),
+                Car.is_deleted == False
+            )
+            car_result = await db.execute(car_query)
+            cars = list(car_result.scalars().all())
     
     if not cars:
         return []

@@ -259,7 +259,7 @@ export function DropoffAnnouncementManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Title Section */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">공고 관리</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -546,7 +546,7 @@ export function DropoffAnnouncementManagement({
             <div className="space-y-6">
               {/* Announcement detail card */}
               <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5">
-                <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                   <div>
                     <h3 className="font-extrabold text-sm text-slate-900">
                       [{selectedAnnounce.name}] 수용 공고 상세 사양
@@ -809,7 +809,7 @@ export function DropoffAnnouncementManagement({
       {mounted && isReqModalOpen && createPortal(
         <div className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[99999] flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-100 max-w-xl w-full p-8 shadow-2xl space-y-6 animate-scaleUp max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h3 className="font-black text-base text-slate-900">{editingRequest ? "토사 반입 수용 공고 수정" : "신규 토사 반입 수용 공고 등록"}</h3>
                 <p className="text-[10px] text-slate-400 mt-1">{editingRequest ? "선택한 수용 공고의 상세 조건 및 사양을 수정합니다." : "하차지가 수용 가능한 토사 사양 및 비용 정보를 입력하여 공고를 등록합니다."}</p>
@@ -1260,7 +1260,7 @@ export function DropoffAnnouncementManagement({
       {mounted && isRejectModalOpen && createPortal(
         <div className="fixed inset-0 z-[99999] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-fadeIn">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-5 animate-scaleUp my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <span className="text-xl">🚫</span>
                 <div>

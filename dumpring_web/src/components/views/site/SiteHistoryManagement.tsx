@@ -345,7 +345,7 @@ export default function SiteHistoryManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">현장 덤프 운행 이력 조회</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -473,7 +473,7 @@ export default function SiteHistoryManagement({
 
       {/* Main History Table */}
       <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-        <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <h4 className="font-extrabold text-sm text-slate-900">운행 이력 대장 목록</h4>
           <span className="text-xs text-slate-400 font-semibold">총 {filteredHistory.length}건 조회</span>
         </div>

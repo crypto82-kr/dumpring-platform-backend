@@ -315,7 +315,7 @@ export function MockMap({
 
   return (
     <div className={`rounded-2xl border border-slate-200 bg-white p-5 space-y-3 shadow-xl ${className}`}>
-      <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2">
           <span className="font-extrabold text-sm text-slate-900">{title}</span>
         </div>

@@ -356,7 +356,7 @@ export default function SiteDumpExpensesManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">현장 덤프비 정산 확인</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -408,12 +408,12 @@ export default function SiteDumpExpensesManagement({
       <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row justify-between items-center gap-3">
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto flex-1">
           {/* 현장 선택 */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <Building className="w-4 h-4 text-slate-400 shrink-0" />
             <select
               value={selectedSiteId}
               onChange={(e) => setSelectedSiteId(e.target.value ? Number(e.target.value) : "")}
-              className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-500 cursor-pointer"
+              className="flex-1 sm:flex-initial min-w-0 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:border-blue-500 cursor-pointer"
             >
               <option value="">전체 현장 보기</option>
               {registeredSiteList && registeredSiteList.length > 0 ? (
@@ -433,31 +433,33 @@ export default function SiteDumpExpensesManagement({
           </div>
 
           {/* 운행 기간 필터 & 퀵버튼 */}
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
-            <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-              <input
-                type="date"
-                value={startDateFilter}
-                onChange={(e) => {
-                  setStartDateFilter(e.target.value);
-                  setQuickRange("ALL");
-                }}
-                className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none"
-              />
-              <span className="text-slate-400 text-xs">~</span>
-              <input
-                type="date"
-                value={endDateFilter}
-                onChange={(e) => {
-                  setEndDateFilter(e.target.value);
-                  setQuickRange("ALL");
-                }}
-                className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none"
-              />
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 flex-1 sm:flex-initial min-w-0">
+                <input
+                  type="date"
+                  value={startDateFilter}
+                  onChange={(e) => {
+                    setStartDateFilter(e.target.value);
+                    setQuickRange("ALL");
+                  }}
+                  className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none min-w-0 flex-1 sm:flex-initial"
+                />
+                <span className="text-slate-400 text-xs shrink-0">~</span>
+                <input
+                  type="date"
+                  value={endDateFilter}
+                  onChange={(e) => {
+                    setEndDateFilter(e.target.value);
+                    setQuickRange("ALL");
+                  }}
+                  className="bg-transparent text-xs font-medium text-slate-800 focus:outline-none min-w-0 flex-1 sm:flex-initial"
+                />
+              </div>
             </div>
 
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+            <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl">
               <button
                 type="button"
                 onClick={() => handleQuickRangeChange("ALL")}

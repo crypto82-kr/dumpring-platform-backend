@@ -474,14 +474,14 @@ export default function DropoffHistoryManagement({
               <option value="">전체 사토장 통합 조회</option>
               {registeredDropoffList.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.name} ({d.address || "소재지 미등록"})
+                  {d.name}
                 </option>
               ))}
             </select>
           </div>
 
           {/* 통합 검색창 */}
-          <div className="relative flex-1 min-w-[280px]">
+          <div className="relative flex-1 min-w-0 w-full sm:min-w-[280px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
@@ -504,30 +504,32 @@ export default function DropoffHistoryManagement({
 
         {/* 날짜 범위 및 퀵 필터 버튼 */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-slate-500 flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <span className="text-xs font-extrabold text-slate-500 flex items-center gap-1 whitespace-nowrap shrink-0">
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               반입 기간:
             </span>
-            <input
-              type="date"
-              value={startDateFilter}
-              onChange={(e) => {
-                setStartDateFilter(e.target.value);
-                setQuickRange("ALL");
-              }}
-              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-700 focus:outline-none"
-            />
-            <span className="text-slate-400 text-xs">~</span>
-            <input
-              type="date"
-              value={endDateFilter}
-              onChange={(e) => {
-                setEndDateFilter(e.target.value);
-                setQuickRange("ALL");
-              }}
-              className="bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-700 focus:outline-none"
-            />
+            <div className="flex items-center gap-1.5 flex-1 sm:flex-initial min-w-0">
+              <input
+                type="date"
+                value={startDateFilter}
+                onChange={(e) => {
+                  setStartDateFilter(e.target.value);
+                  setQuickRange("ALL");
+                }}
+                className="flex-1 min-w-0 sm:flex-initial bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-700 focus:outline-none"
+              />
+              <span className="text-slate-400 text-xs shrink-0">~</span>
+              <input
+                type="date"
+                value={endDateFilter}
+                onChange={(e) => {
+                  setEndDateFilter(e.target.value);
+                  setQuickRange("ALL");
+                }}
+                className="flex-1 min-w-0 sm:flex-initial bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-700 focus:outline-none"
+              />
+            </div>
             {(startDateFilter || endDateFilter) && (
               <button
                 type="button"
@@ -570,7 +572,7 @@ export default function DropoffHistoryManagement({
             </div>
 
             {/* 운행/검수 상태별 빠른 필터 탭 */}
-            <div className="flex items-center bg-slate-200/60 p-0.5 rounded-lg text-[11px] font-bold">
+            <div className="w-full sm:w-auto max-w-full overflow-x-auto flex items-center bg-slate-200/60 p-0.5 rounded-lg text-[11px] font-bold">
               {(
                 [
                   { key: "ALL", label: "전체" },

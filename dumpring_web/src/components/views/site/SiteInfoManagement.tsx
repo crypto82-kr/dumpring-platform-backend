@@ -276,7 +276,7 @@ export default function SiteInfoManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Title Section */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">B2B 공사 현장 승인 및 정보 관리</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -384,7 +384,7 @@ export default function SiteInfoManagement({
         <div className="lg:col-span-2 space-y-6">
           {selectedSite ? (
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5">
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">
                     [{selectedSite.name}] 현장 상세 내역
@@ -946,7 +946,7 @@ export default function SiteInfoManagement({
       {mounted && isSiteQrModalOpen && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-sm overflow-hidden animate-scaleUp p-6 space-y-4 text-center my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-2">
               <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                 <QrCode className="w-4 h-4 text-blue-600" />
                 현장 상차지 고정형 QR
@@ -981,7 +981,7 @@ export default function SiteInfoManagement({
 
               return (
                 <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-blue-200 flex flex-col items-center justify-center">
-                  <div className="w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center">
+                  <div className="w-full sm:w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center">
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(`dumpring://site/loading?id=${validSiteId}`)}&margin=10`}
                       alt="상차지 현장 고정 QR"

@@ -89,38 +89,64 @@ export function DriverHistoryView() {
         </div>
       ) : (
         <div className="space-y-2.5">
-          {history.map((item, idx) => (
-            <div
-              key={item.id ?? idx}
-              className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 space-y-2"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-gray-700 text-slate-700 dark:text-slate-200 mb-1">
-                    {item.status || "운행 완료"}
+          {history.map((item, idx) => {
+            const statusMap: Record<string, { label: string; style: string }> = {
+              APPROVED: { label: "반입 승인(완료)", style: "bg-emerald-50 text-emerald-700 border border-emerald-200" },
+              COMPLETED: { label: "운행 완료", style: "bg-emerald-50 text-emerald-700 border border-emerald-200" },
+              REJECTED: { label: "반입 반려(회차)", style: "bg-rose-50 text-rose-700 border border-rose-200" },
+              CANCELLED: { label: "배차 취소", style: "bg-slate-100 text-slate-600 border border-slate-200" },
+            };
+            const st = statusMap[item.status] || {
+              label: "운행 완료",
+              style: "bg-slate-100 text-slate-700 border border-slate-200",
+            };
+            const siteName =
+              item.job_post?.site?.name ||
+              item.job_post?.site_name ||
+              item.site_name ||
+              `운행 전표 #${item.id}`;
+            const dropoffName =
+              item.job_post?.matched_drop_off?.name ||
+              item.job_post?.dropoff_name ||
+              item.dropoff_name ||
+              "하차지 미지정";
+
+            return (
+              <div
+                key={item.id ?? idx}
+                className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 space-y-2"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${st.style}`}>
+                        {st.label}
+                      </span>
+                      <span className="text-[11px] font-mono text-slate-400">#{item.id}</span>
+                    </div>
+                    <h4 className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                      {siteName}
+                    </h4>
+                  </div>
+                  <span className="text-sm font-black text-slate-900 dark:text-white shrink-0 whitespace-nowrap">
+                    ₩{Number(item.fare ?? item.accumulated_fare ?? item.unit_price ?? 0).toLocaleString()}
                   </span>
-                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    {item.site_name || `전표 #${item.id}`}
-                  </h4>
                 </div>
-                <span className="text-sm font-black text-slate-900 dark:text-white shrink-0">
-                  ₩{Number(item.fare ?? item.accumulated_fare ?? item.unit_price ?? 0).toLocaleString()}
-                </span>
-              </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 space-y-0.5">
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">
-                    {item.site_address || item.site_name || "-"} → {item.dropoff_name || "-"}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  <span>{String(item.completed_at || item.created_at || "").slice(0, 10) || "-"}</span>
+                <div className="text-xs text-slate-500 dark:text-slate-400 space-y-0.5">
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 shrink-0 text-blue-500" />
+                    <span className="truncate">
+                      {siteName} → {dropoffName}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 shrink-0" />
+                    <span>{String(item.completed_at || item.created_at || "").slice(0, 10) || "-"}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

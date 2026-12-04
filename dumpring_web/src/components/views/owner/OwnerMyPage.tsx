@@ -532,7 +532,7 @@ export default function OwnerMyPage({ setActivePath }: OwnerMyPageProps) {
 
         {/* [섹션 3] 운임 받을 계좌 */}
         <div className="bg-white border-2 border-blue-500/30 rounded-2xl p-5 shadow-sm space-y-4 bg-gradient-to-br from-blue-50/20 to-transparent">
-          <div className="flex items-center justify-between border-b border-blue-100 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-blue-100 pb-3">
             <h2 className="text-xs font-black text-slate-900 flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-blue-600" />
               3. 운임 받을 계좌 (주거래 통장)
@@ -633,7 +633,7 @@ export default function OwnerMyPage({ setActivePath }: OwnerMyPageProps) {
       {showPasswordModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-5 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
                   <Key className="w-5 h-5" />

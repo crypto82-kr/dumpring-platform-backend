@@ -204,7 +204,7 @@ export function OwnerOverviewDashboard({ setActivePath }: OwnerOverviewDashboard
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left (2 cols): 실시간 소속 차량 배차 및 운행 현황 */}
         <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-          <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h3 className="font-extrabold text-sm text-slate-900">금일 소속 차량 배차 및 운행 현황</h3>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -264,7 +264,7 @@ export function OwnerOverviewDashboard({ setActivePath }: OwnerOverviewDashboard
         {/* Right (1 col): 운반비 정산 및 마감 현황 요약 */}
         <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl flex flex-col justify-between space-y-4">
           <div className="space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-extrabold text-sm text-slate-900">운반비 정산 진행 현황</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">전표 검수 및 대금 수령 단계별 요약</p>
@@ -364,7 +364,7 @@ export function OwnerOverviewDashboard({ setActivePath }: OwnerOverviewDashboard
 
       {/* 3. Bottom Section: 소속 차량 주간 운행 실적 트렌드 */}
       <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl">
-        <div className="flex justify-between items-center border-b border-slate-100 pb-3 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-4">
           <div className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-blue-600" />
             <div>

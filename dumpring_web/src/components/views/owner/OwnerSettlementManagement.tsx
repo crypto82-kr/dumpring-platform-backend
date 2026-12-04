@@ -592,7 +592,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
   };
 
   return (
-    <div className="space-y-6 pb-12 animate-fadeIn text-slate-900 min-w-[1024px]">
+    <div className="space-y-6 pb-12 animate-fadeIn text-slate-900 w-full min-w-0">
       {/* ========================================================================= */}
       {/* [ 상단 헤더 & 모드 전환 네비게이션 바 ] */}
       {/* ========================================================================= */}
@@ -614,30 +614,30 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
         </div>
 
         {/* 메인 탭 전환 스위처 */}
-        <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-300">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1.5 sm:gap-2 bg-slate-100 p-1 sm:p-1.5 rounded-xl border border-slate-300">
           <button
             onClick={() => setActiveMainTab("GRID")}
-            className={`px-5 py-2.5 rounded-lg text-sm font-black transition-all flex items-center gap-2 ${
+            className={`px-2 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${
               activeMainTab === "GRID"
                 ? "bg-blue-600 text-white shadow-md"
                 : "text-slate-700 hover:text-slate-900 hover:bg-slate-200"
             }`}
           >
-            <Layers className="w-4 h-4" />
-            운반 및 정산 통합 내역
+            <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            운반·정산 내역
           </button>
           <button
             onClick={() => setActiveMainTab("INVOICE")}
-            className={`px-5 py-2.5 rounded-lg text-sm font-black transition-all flex items-center gap-2 ${
+            className={`px-2 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${
               activeMainTab === "INVOICE"
                 ? "bg-blue-600 text-white shadow-md"
                 : "text-slate-700 hover:text-slate-900 hover:bg-slate-200"
             }`}
           >
-            <FileText className="w-4 h-4" />
-            세금계산서 발행 관리
+            <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            세금계산서 발행
             {unissuedRecords.length > 0 && (
-              <span className="px-2 py-0.5 text-xs font-extrabold bg-blue-500 text-white rounded-full">
+              <span className="px-1.5 sm:px-2 py-0.5 text-[11px] sm:text-xs font-extrabold bg-blue-500 text-white rounded-full shrink-0">
                 {unissuedRecords.length}
               </span>
             )}
@@ -725,13 +725,13 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
 
         {/* 하단 세부 필터 (상태 체크박스 그룹 + 거래처/현장명 텍스트 검색창) */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-slate-200">
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1">
-              <Filter className="w-3.5 h-3.5 text-blue-600" />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 w-full lg:w-auto">
+            <span className="text-xs font-extrabold text-slate-800 flex items-center gap-1 whitespace-nowrap shrink-0">
+              <Filter className="w-3.5 h-3.5 text-blue-600 shrink-0" />
               정산 상태:
             </span>
-            <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-800 select-none">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-slate-800 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={
@@ -748,69 +748,69 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
                       setSelectedStatuses([]);
                     }
                   }}
-                  className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-blue-600 rounded cursor-pointer shrink-0"
                 />
                 전체
               </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-indigo-700 select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-indigo-700 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={selectedStatuses.includes("입금확인 대기")}
                   onChange={() => toggleStatusFilter("입금확인 대기")}
-                  className="w-4 h-4 accent-indigo-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-indigo-600 rounded cursor-pointer shrink-0"
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block shrink-0"></span>
                 입금확인 대기
               </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-blue-700 select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-blue-700 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={selectedStatuses.includes("정산완료")}
                   onChange={() => toggleStatusFilter("정산완료")}
-                  className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-blue-600 rounded cursor-pointer shrink-0"
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block shrink-0"></span>
                 정산완료
               </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-orange-700 select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-orange-700 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={selectedStatuses.includes("정산대기")}
                   onChange={() => toggleStatusFilter("정산대기")}
-                  className="w-4 h-4 accent-orange-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-orange-600 rounded cursor-pointer shrink-0"
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block shrink-0"></span>
                 정산대기
               </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-amber-700 select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-amber-700 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={selectedStatuses.includes("정산 이의")}
                   onChange={() => toggleStatusFilter("정산 이의")}
-                  className="w-4 h-4 accent-amber-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-amber-600 rounded cursor-pointer shrink-0"
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block shrink-0"></span>
                 정산 이의
               </label>
 
-              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-rose-700 select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer text-xs font-bold text-rose-700 select-none whitespace-nowrap shrink-0">
                 <input
                   type="checkbox"
                   checked={selectedStatuses.includes("미정산")}
                   onChange={() => toggleStatusFilter("미정산")}
-                  className="w-4 h-4 accent-rose-600 rounded cursor-pointer"
+                  className="w-4 h-4 accent-rose-600 rounded cursor-pointer shrink-0"
                 />
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block shrink-0"></span>
                 미정산
               </label>
             </div>
           </div>
 
-          <div className="relative min-w-[300px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[300px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -829,7 +829,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
       {activeMainTab === "GRID" && (
         <div className="space-y-4">
           {/* 상단 통계 요약 위젯 바 */}
-          <div className="grid grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-white rounded-xl p-4 border-2 border-slate-200 shadow-sm">
               <span className="text-xs font-bold text-slate-500">필터 검색 건수</span>
               <p className="text-xl font-black text-slate-900 mt-1">
@@ -868,7 +868,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
 
           {/* 선택 항목 일괄 작업 바 (선택된 티켓이 있을 때 노출) */}
           {selectedTicketIds.size > 0 && (
-            <div className="p-3 bg-blue-50 border-2 border-blue-300 rounded-xl flex items-center justify-between animate-fadeIn">
+            <div className="p-3 bg-blue-50 border-2 border-blue-300 rounded-xl flex flex-wrap items-center justify-between gap-2 animate-fadeIn">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-blue-600" />
                 <span className="text-xs font-black text-blue-900">
@@ -1173,7 +1173,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
       {activeMainTab === "INVOICE" && (
         <div className="space-y-4">
           {/* 상단 정책 안내 배너 */}
-          <div className="p-3.5 bg-blue-50 border-2 border-blue-200 rounded-xl text-xs text-blue-900 flex items-center justify-between">
+          <div className="p-3.5 bg-blue-50 border-2 border-blue-200 rounded-xl text-xs text-blue-900 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
               <span className="font-bold">
@@ -1186,7 +1186,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
           </div>
 
           {/* 세금계산서 하위 탭 메뉴: [정산완료 미발행] | [발행 완료 이력] */}
-          <div className="flex items-center justify-between border-b-2 border-slate-300 pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-slate-300 pb-3">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setInvoiceSubTab("UNISSUED")}
@@ -1270,10 +1270,10 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
           </div>
 
           {/* 좌우 2분할 레이아웃 (Split-View) */}
-          <div className="grid grid-cols-12 gap-6 min-h-[600px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[600px]">
             {/* 좌측 리스트 영역: 거래처/현장별 정산완료 합산 목록 (7 cols) */}
             <div className="col-span-7 bg-white rounded-2xl border-2 border-slate-300 shadow-sm p-4 flex flex-col space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-2">
                 <span className="text-xs font-black text-slate-900 flex items-center gap-1.5">
                   <Building2 className="w-4 h-4 text-blue-600" />
                   정산확정 거래처/현장 목록 ({siteGroupMap.length}개 현장)
@@ -1420,7 +1420,7 @@ export function OwnerSettlementManagement({ setActivePath }: OwnerSettlementMana
 
             {/* 우측 영역: 덤프링 공인 전자 운행 전표 명세 (5 cols) */}
             <div className="col-span-5 bg-white rounded-2xl border-2 border-slate-300 shadow-sm p-5 flex flex-col space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-blue-600" />
                   <h3 className="text-sm font-black text-slate-900">

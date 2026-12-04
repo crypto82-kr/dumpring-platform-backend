@@ -42,7 +42,7 @@ export default function DropoffAlertsManagement() {
   return (
     <div className="space-y-6 animate-fadeIn max-w-4xl mx-auto">
       {/* Header Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
             <Bell className="w-5 h-5 text-blue-600" />

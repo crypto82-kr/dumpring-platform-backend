@@ -201,7 +201,7 @@ export function DropoffRegisterManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Title Section */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">하차지 등록</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -273,7 +273,7 @@ export function DropoffRegisterManagement({
         <div className="lg:col-span-2 space-y-6">
           {selectedDrop ? (
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5">
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">
                     [{selectedDrop.name}] 하차지 상세 내역

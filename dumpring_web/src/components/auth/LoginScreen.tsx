@@ -123,15 +123,29 @@ export default function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-slate-900/5 dark:bg-slate-950 p-4 md:p-8 relative overflow-hidden font-sans">
+    <div className="min-h-screen w-full flex items-stretch md:items-center justify-center bg-white md:bg-slate-900/5 dark:bg-slate-950 p-0 md:p-8 relative overflow-hidden font-sans">
       {/* Decorative background blur shapes */}
-      <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
-      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="hidden md:block absolute -top-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="hidden md:block absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none"></div>
 
-      <div className="w-full max-w-5xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative z-10">
-        
-        {/* 좌측 엔터프라이즈 브랜드 패널 (7칸) */}
-        <div className="lg:col-span-7 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-8 md:p-12 flex flex-col justify-between relative overflow-hidden">
+      <div className="w-full md:max-w-5xl min-h-screen md:min-h-0 bg-white dark:bg-slate-900 rounded-none md:rounded-3xl border-0 md:border border-slate-200/90 dark:border-slate-800 shadow-none md:shadow-2xl overflow-hidden flex flex-col md:grid md:grid-cols-12 relative z-10">
+        {/* 모바일 전용 컴팩트 브랜드 헤더 (스크롤 없이 바로 로그인 폼 노출) */}
+        <div className="md:hidden bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-6 py-6 flex items-center gap-3.5 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center font-black text-lg text-white shadow-md shrink-0">
+            D
+          </div>
+          <div className="min-w-0">
+            <div className="text-base font-black tracking-wide text-white leading-tight">
+              DUMPRING
+            </div>
+            <div className="text-[11px] font-semibold text-blue-200/90 mt-0.5 truncate">
+              현장 · 사토장 · 운송사 · 기사 통합 플랫폼
+            </div>
+          </div>
+        </div>
+
+        {/* 좌측 엔터프라이즈 브랜드 패널 (PC 전용 7칸) */}
+        <div className="hidden md:flex md:col-span-7 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-8 md:p-12 flex-col justify-between relative overflow-hidden break-keep">
           {/* 배경 그래픽 패턴 */}
           <div className="absolute top-0 right-0 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -148,15 +162,15 @@ export default function LoginScreen() {
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-2xl md:text-3xl font-black tracking-tight leading-snug text-white">
-                건설 현장과 사토장, 운송사를 잇는<br />
+              <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight leading-snug text-white">
+                건설 현장 · 사토장 · 운송사 · 기사를 잇는<br />
                 <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-indigo-300 bg-clip-text text-transparent">
                   스마트 토사 배차·운행 통합 관제 시스템
                 </span>
               </h1>
               <p className="text-xs md:text-sm text-slate-300/90 leading-relaxed font-medium max-w-xl">
                 상차지 현장 요청부터 사토장 매칭, 덤프트럭 실시간 운행 관제 및 정산 관리까지
-                하나의 통합 콘솔에서 빠르고 정확하게 운영하세요.
+                PC와 모바일 어디서나 빠르고 정확하게 이용하세요.
               </p>
             </div>
           </div>
@@ -183,10 +197,10 @@ export default function LoginScreen() {
               </div>
               <div>
                 <h3 className="text-xs md:text-sm font-extrabold text-white">
-                  실시간 차량 운행 현황 및 반입 검수 관제
+                  덤프 기사 원터치 운행 및 실시간 반입 검수
                 </h3>
                 <p className="text-[11px] text-slate-300/80 mt-0.5 leading-relaxed">
-                  투입 차량의 상차 출발, 운행 이동, 사토장 도착 및 반입 승인 상태를 실시간으로 모니터링합니다.
+                  기사의 배차 수락·상차 출발부터 사토장 도착 및 반입 승인까지 실시간으로 연동·관리합니다.
                 </p>
               </div>
             </div>
@@ -200,7 +214,7 @@ export default function LoginScreen() {
                   운행 이력 기반 운반비 · 토사 대금 통합 정산
                 </h3>
                 <p className="text-[11px] text-slate-300/80 mt-0.5 leading-relaxed">
-                  확정된 운행 대수와 단가를 바탕으로 현장·하차지·운송사 간의 내역을 명확하게 집계하고 관리합니다.
+                  확정된 운행 대수와 단가를 바탕으로 현장·하차지·운송사·기사 간의 내역을 명확하게 집계하고 관리합니다.
                 </p>
               </div>
             </div>
@@ -211,23 +225,23 @@ export default function LoginScreen() {
             <span className="font-semibold">© DUMPRING Corp. All rights reserved.</span>
             <span className="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
               <ShieldCheck className="w-3.5 h-3.5" />
-              승인된 파트너 전용 보안 포털
+              안전한 통합 플랫폼
             </span>
           </div>
         </div>
 
         {/* 우측 로그인 폼 영역 (5칸) */}
-        <div className="lg:col-span-5 p-8 md:p-12 flex flex-col justify-center bg-white dark:bg-slate-900">
+        <div className="flex-1 md:col-span-5 p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white dark:bg-slate-900">
           <div className="space-y-2 mb-8">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[11px] font-extrabold">
               <Lock className="w-3 h-3" />
-              통합 관리자 로그인
+              덤프링 로그인
             </div>
             <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               환영합니다
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
-              부여받은 관리자 계정(휴대폰 번호)과 비밀번호를 입력하여 접속해 주세요.
+              가입하신 휴대폰 번호와 비밀번호를 입력하여 로그인해 주세요.
             </p>
           </div>
 
@@ -285,14 +299,14 @@ export default function LoginScreen() {
                   <span>로그인 인증 중...</span>
                 </>
               ) : (
-                <span>통합 관리 콘솔 로그인</span>
+                <span>로그인</span>
               )}
             </button>
           </form>
 
           <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center space-y-3">
             <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              신규 현장·사토장·운송사 파트너이신가요?{" "}
+              아직 덤프링 회원이 아니신가요?{" "}
               <button
                 type="button"
                 onClick={() => setIsRegister(true)}
@@ -317,7 +331,7 @@ export default function LoginScreen() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {quickLoginPresets
                 .filter((preset) => ["site_manager", "dropoff_manager", "owner"].includes(preset.role))
                 .map((preset) => {
@@ -329,7 +343,7 @@ export default function LoginScreen() {
                       type="button"
                       disabled={loading}
                       onClick={() => handleLogin(preset.phone, preset.password)}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border ${preset.bgColor} ${preset.borderColor} hover:brightness-95 active:scale-[0.98] transition-all group whitespace-nowrap`}
+                      className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border ${preset.bgColor} ${preset.borderColor} hover:brightness-95 active:scale-[0.98] transition-all group whitespace-nowrap`}
                     >
                       <PresetIcon className={`w-3.5 h-3.5 ${preset.textColor} flex-shrink-0`} />
                       <span className={`text-[11px] font-extrabold ${preset.textColor} whitespace-nowrap`}>

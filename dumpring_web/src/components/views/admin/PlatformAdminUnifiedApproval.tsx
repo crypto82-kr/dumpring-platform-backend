@@ -249,7 +249,7 @@ export function PlatformAdminUnifiedApproval({
             </button>
           </div>
 
-          <div className="relative w-64 shrink-0">
+          <div className="relative w-full sm:w-64 shrink-0">
             <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-slate-400" />
             <input
               type="text"
@@ -1198,7 +1198,7 @@ export function PlatformAdminUnifiedApproval({
       {rejectModalOpen && selectedItem && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
           <div className="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <h3 className="text-sm font-black text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <span>⚠️</span>
                 <span>가입 심사 반려 사유 입력</span>

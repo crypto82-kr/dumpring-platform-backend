@@ -304,7 +304,7 @@ export default function SiteDispatchRequestManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Title Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">배차 요청 관리</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -489,7 +489,7 @@ export default function SiteDispatchRequestManagement({
         <div className="lg:col-span-2 space-y-6">
           {selectedReq ? (
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-5">
-              <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900">
                     [{selectedReq.siteName}] 배차 요청 상세 내역
@@ -707,7 +707,7 @@ export default function SiteDispatchRequestManagement({
       {mounted && isRejectModalOpen && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden animate-scaleUp p-6 space-y-4 my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <h3 className="font-extrabold text-sm text-slate-900">하차지 매칭 반려 사유 입력</h3>
               <button
                 type="button"

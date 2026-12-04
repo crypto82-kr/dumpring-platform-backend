@@ -12,6 +12,8 @@ export interface UserProfile {
   role: UserRole;
   roleName: string;
   isApproved?: boolean;
+  isOwner?: boolean;
+  isDriver?: boolean;
 }
 
 interface AuthContextType {
@@ -51,11 +53,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const changeRole = (role: UserRole) => {
     if (!user) return;
-    setUser({
+    const updatedUser: UserProfile = {
       ...user,
       role,
       roleName: roleNames[role] || role,
-    });
+    };
+    setUser(updatedUser);
+    try {
+      localStorage.setItem("userProfile", JSON.stringify(updatedUser));
+    } catch (e) {}
 
     const defaultPaths: Record<UserRole, string> = {
       platform_admin: "/admin",
@@ -110,6 +116,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       role: role,
       roleName: roleNames[role] || "회원",
       isApproved: userData.is_approved !== undefined ? userData.is_approved : true,
+      isOwner: Boolean(userData.is_owner),
+      isDriver: Boolean(userData.is_driver),
     };
     setUser(profile);
     localStorage.setItem("userProfile", JSON.stringify(profile));
@@ -136,6 +144,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (savedProfile) {
       try {
         const parsed = JSON.parse(savedProfile);
+        const savedRawUser = localStorage.getItem("userData");
+        if (savedRawUser && (parsed.isOwner === undefined || parsed.isDriver === undefined)) {
+          try {
+            const raw = JSON.parse(savedRawUser);
+            parsed.isOwner = Boolean(raw.is_owner);
+            parsed.isDriver = Boolean(raw.is_driver);
+          } catch {}
+        }
         setUser(parsed);
         const defaultPaths: Record<UserRole, string> = {
           platform_admin: "/admin",

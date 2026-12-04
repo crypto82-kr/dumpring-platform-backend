@@ -334,6 +334,18 @@ export default function Sidebar() {
               )}
             </div>
           </div>
+
+          {/* 차주 겸 기사(1인 차주) 전용 모드 전환 버튼 */}
+          {user.isOwner && user.isDriver && (user.role === "owner" || user.role === "driver") && (
+            <button
+              type="button"
+              onClick={() => changeRole(user.role === "owner" ? "driver" : "owner")}
+              className="mt-3 w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>{user.role === "owner" ? "기사 운행 모드로 전환" : "차주 관리 모드로 전환"}</span>
+            </button>
+          )}
         </div>
 
         {/* Dynamic Navigation Menu Items */}

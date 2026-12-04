@@ -264,7 +264,7 @@ export default function DropoffDispatchManagement({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Top Title Bar */}
-      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">배차 현황</h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -438,7 +438,7 @@ export default function DropoffDispatchManagement({
 
           {/* Bottom Full-Width Section: Driver List & Inbound Tracking Table (Real DB Connected) */}
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2">
                 <Truck className="w-5 h-5 text-blue-600" />
                 <div>
@@ -665,7 +665,7 @@ export default function DropoffDispatchManagement({
       {mounted && inspectionModalTicket && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden animate-scaleUp p-6 space-y-4 my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-black">
                   <CheckCircle2 className="w-5 h-5" />
@@ -784,7 +784,7 @@ export default function DropoffDispatchManagement({
       {mounted && isDropoffQrModalOpen && createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-sm overflow-hidden animate-scaleUp p-6 space-y-4 text-center my-auto">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-2">
               <h3 className="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
                 <QrCode className="w-4 h-4 text-emerald-600" />
                 하차지 사토장 고정형 QR
@@ -819,7 +819,7 @@ export default function DropoffDispatchManagement({
 
               return (
                 <div className="p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-emerald-200 flex flex-col items-center justify-center">
-                  <div className="w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center">
+                  <div className="w-full sm:w-48 h-48 bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex items-center justify-center">
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(`dumpring://dropoff/unloading?id=${validDropId}`)}&margin=10`}
                       alt="하차지 사토장 고정 QR"
