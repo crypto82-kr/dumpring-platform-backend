@@ -457,11 +457,11 @@ export default function DropoffSoilSettlementManagement({
   };
 
   return (
-    <div className="space-y-6 animate-fadeIn pb-12 text-slate-900 min-w-[1024px]">
+    <div className="space-y-6 animate-fadeIn pb-12 text-slate-900 w-full max-w-full">
       {/* ========================================================================= */}
       {/* [ 상단 헤더 & 메인 프로세스 vs 이력 탭 네비게이션 ] */}
       {/* ========================================================================= */}
-      <div className="bg-white rounded-2xl p-6 border-2 border-slate-300 shadow-md flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border-2 border-slate-300 shadow-md flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow">
@@ -479,18 +479,19 @@ export default function DropoffSoilSettlementManagement({
         </div>
 
         {/* 메인 2대 탭: 정산 처리(메인 작업) vs 마감 이력 조회(순수 이력) */}
-        <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-300">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1.5 sm:gap-2 bg-slate-100 p-1 sm:p-1.5 rounded-xl border border-slate-300">
           <button
             onClick={() => setActiveMainTab("PROCESS")}
-            className={`px-5 py-2.5 rounded-lg text-sm font-black transition-all flex items-center gap-2 ${activeMainTab === "PROCESS"
+            className={`px-2 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${activeMainTab === "PROCESS"
               ? "bg-emerald-600 text-white shadow-md"
               : "text-slate-700 hover:text-slate-900 hover:bg-slate-200"
               }`}
           >
-            <FileText className="w-4 h-4" />
-            흙값 정산 처리 (진행 작업)
+            <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="sm:hidden">정산 처리</span>
+            <span className="hidden sm:inline">흙값 정산 처리 (진행 작업)</span>
             {pendingProcessData.length > 0 && (
-              <span className="px-2 py-0.5 text-xs font-extrabold bg-orange-500 text-white rounded-full">
+              <span className="px-1.5 sm:px-2 py-0.5 text-[11px] sm:text-xs font-extrabold bg-orange-500 text-white rounded-full shrink-0">
                 {pendingProcessData.length}
               </span>
             )}
@@ -498,14 +499,15 @@ export default function DropoffSoilSettlementManagement({
 
           <button
             onClick={() => setActiveMainTab("HISTORY")}
-            className={`px-5 py-2.5 rounded-lg text-sm font-black transition-all flex items-center gap-2 ${activeMainTab === "HISTORY"
+            className={`px-2 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap ${activeMainTab === "HISTORY"
               ? "bg-emerald-600 text-white shadow-md"
               : "text-slate-700 hover:text-slate-900 hover:bg-slate-200"
               }`}
           >
-            <Layers className="w-4 h-4" />
-            정산 마감 이력 (장부 조회)
-            <span className="px-2 py-0.5 text-xs font-extrabold bg-slate-200 text-slate-700 rounded-full">
+            <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="sm:hidden">마감 이력</span>
+            <span className="hidden sm:inline">정산 마감 이력 (장부 조회)</span>
+            <span className="px-1.5 sm:px-2 py-0.5 text-[11px] sm:text-xs font-extrabold bg-slate-200 text-slate-700 rounded-full shrink-0">
               {historyData.length}
             </span>
           </button>
@@ -656,7 +658,7 @@ export default function DropoffSoilSettlementManagement({
                 ))}
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <input
                 type="date"
                 value={startDateFilter}
@@ -664,9 +666,9 @@ export default function DropoffSoilSettlementManagement({
                   setStartDateFilter(e.target.value);
                   setQuickRange("ALL");
                 }}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
+                className="flex-1 min-w-0 px-2 sm:px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
               />
-              <span className="text-slate-400 font-bold">~</span>
+              <span className="text-slate-400 font-bold shrink-0">~</span>
               <input
                 type="date"
                 value={endDateFilter}
@@ -674,15 +676,15 @@ export default function DropoffSoilSettlementManagement({
                   setEndDateFilter(e.target.value);
                   setQuickRange("ALL");
                 }}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
+                className="flex-1 min-w-0 px-2 sm:px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
         </div>
 
         {/* 검색창 및 새로고침 */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
-          <div className="flex items-center gap-2 flex-1 min-w-[280px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-3 border-t border-slate-200">
+          <div className="flex items-center gap-2 flex-1 min-w-0">
             <div className="relative w-full">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -695,7 +697,7 @@ export default function DropoffSoilSettlementManagement({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {activeMainTab === "HISTORY" && (
               <button
                 onClick={handleExportHistoryExcel}
@@ -724,20 +726,21 @@ export default function DropoffSoilSettlementManagement({
         <div className="space-y-4">
           {/* 서브 탭 & 일괄 처리 액션 바 */}
           <div className="bg-white p-4 rounded-2xl border-2 border-slate-300 shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
+            <div className="w-full sm:w-auto grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 onClick={() => {
                   setProcessSubTab("PENDING");
                   setSelectedBatchJobIds(new Set());
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 ${processSubTab === "PENDING"
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap ${processSubTab === "PENDING"
                   ? "bg-amber-500 text-white shadow-md shadow-amber-500/20"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
               >
-                <Clock className="w-3.5 h-3.5" />
-                1단계: 검토 및 확정 대기
-                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">
+                <Clock className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
+                <span className="sm:hidden">1단계 대기</span>
+                <span className="hidden sm:inline">1단계: 검토 및 확정 대기</span>
+                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px] shrink-0">
                   {pendingProcessData.length}
                 </span>
               </button>
@@ -747,14 +750,15 @@ export default function DropoffSoilSettlementManagement({
                   setProcessSubTab("CONFIRMED");
                   setSelectedBatchJobIds(new Set());
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 ${processSubTab === "CONFIRMED"
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap ${processSubTab === "CONFIRMED"
                   ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                2단계: 수령/송금 확인 완료 (마감 대기)
-                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
+                <span className="sm:hidden">2단계 마감</span>
+                <span className="hidden sm:inline">2단계: 수령/송금 확인 완료 (마감 대기)</span>
+                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px] shrink-0">
                   {confirmedProcessData.length}
                 </span>
               </button>
@@ -764,14 +768,15 @@ export default function DropoffSoilSettlementManagement({
                   setProcessSubTab("DISPUTED");
                   setSelectedBatchJobIds(new Set());
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 ${processSubTab === "DISPUTED"
+                className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all flex items-center justify-center gap-1 sm:gap-2 whitespace-nowrap ${processSubTab === "DISPUTED"
                   ? "bg-rose-600 text-white shadow-md shadow-rose-600/20"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
               >
-                <AlertCircle className="w-3.5 h-3.5" />
-                분쟁 / 정산 보류
-                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 hidden sm:inline" />
+                <span className="sm:hidden">분쟁·보류</span>
+                <span className="hidden sm:inline">분쟁 / 정산 보류</span>
+                <span className="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px] shrink-0">
                   {disputedProcessData.length}
                 </span>
               </button>
@@ -779,8 +784,8 @@ export default function DropoffSoilSettlementManagement({
 
             {/* 일괄 처리 버튼: 1단계에서는 수령/송금확인 처리, 2단계에서는 최종 마감 확정 처리 */}
             {selectedBatchJobIds.size > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-600">
+              <div className="w-full sm:w-auto flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 whitespace-nowrap shrink-0">
                   선택 <strong className="text-emerald-600 font-black">{selectedBatchJobIds.size}</strong>건
                 </span>
                 {processSubTab === "PENDING" && (() => {
@@ -908,8 +913,8 @@ export default function DropoffSoilSettlementManagement({
           {/* Split-View 좌우 2분할 레이아웃 */}
           <div className="grid grid-cols-12 gap-6 items-start">
             {/* 좌측: 미처리 오더 목록 (5 cols) */}
-            <div className="col-span-12 lg:col-span-5 bg-white rounded-2xl border-2 border-slate-300 shadow-md overflow-hidden flex flex-col h-[780px]">
-              <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <div className="col-span-12 lg:col-span-5 bg-white rounded-2xl border-2 border-slate-300 shadow-md overflow-hidden flex flex-col max-h-[520px] lg:max-h-none lg:h-[780px]">
+              <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <input
                     type="checkbox"
@@ -921,9 +926,9 @@ export default function DropoffSoilSettlementManagement({
                         : selectedBatchJobIds.size === currentProcessList.length)
                     }
                     onChange={handleSelectAllBatch}
-                    className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer"
+                    className="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer shrink-0"
                   />
-                  <span className="text-xs font-black text-slate-800">
+                  <span className="text-xs font-black text-slate-800 whitespace-nowrap">
                     전체 선택 ({selectedBatchJobIds.size}/
                     {processSubTab === "PENDING"
                       ? `${currentProcessList.filter((d) => d.payerType === "SITE_RECEIVES").length}건 송금가능`
@@ -931,7 +936,7 @@ export default function DropoffSoilSettlementManagement({
                     )
                   </span>
                 </div>
-                <span className="text-[11px] font-bold text-slate-500">
+                <span className="hidden sm:inline text-[11px] font-bold text-slate-500">
                   오더 선택 시 우측에 계약·정산 명세 표시
                 </span>
               </div>
@@ -1040,26 +1045,26 @@ export default function DropoffSoilSettlementManagement({
             </div>
 
             {/* 우측: 계약 및 정산 워크스페이스 상세 패널 (7 cols) */}
-            <div className="col-span-12 lg:col-span-7 bg-white rounded-2xl border-2 border-slate-300 shadow-md p-6 h-[780px] overflow-y-auto space-y-6">
+            <div className="col-span-12 lg:col-span-7 bg-white rounded-2xl border-2 border-slate-300 shadow-md p-4 sm:p-6 h-auto lg:h-[780px] lg:overflow-y-auto space-y-5 sm:space-y-6">
               {selectedJobItem ? (
                 <>
                   {/* 상단 명세 헤더 */}
-                  <div className="flex items-start justify-between border-b border-slate-200 pb-4">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-100 text-emerald-800">
+                  <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-1 text-xs font-black rounded-lg bg-emerald-100 text-emerald-800 whitespace-nowrap shrink-0">
                           오더 #{formatOrderNo(selectedJobItem.jobPostId || selectedJobItem.id)}
                         </span>
-                        <h3 className="text-lg font-black text-slate-900">
+                        <h3 className="text-base sm:text-lg font-black text-slate-900">
                           {selectedJobItem.dropoffName} 흙값 정산서
                         </h3>
                       </div>
-                      <p className="text-xs text-slate-500 mt-1">
+                      <p className="text-xs text-slate-500 mt-1.5">
                         작업일자: <strong className="text-slate-800 font-mono">{selectedJobItem.workDate || "-"}</strong>
                       </p>
                     </div>
 
-                    <div className="text-right">
+                    <div className="text-right shrink-0 whitespace-nowrap">
                       <span className="text-[11px] font-bold text-slate-400 block">정산 상태</span>
                       <span className="text-sm font-black text-emerald-600">{selectedJobItem.status}</span>
                     </div>
@@ -1068,10 +1073,10 @@ export default function DropoffSoilSettlementManagement({
                   {/* 1. 하차 사토장 및 반입 상차 현장 정보 */}
                   <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
                     <h4 className="text-xs font-black text-slate-800 flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-emerald-600" />
+                      <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
                       하차 사토장 및 반입 상차 현장 정보
                     </h4>
-                    <div className="grid grid-cols-2 gap-4 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       <div className="p-3 bg-white rounded-lg border border-slate-200">
                         <span className="text-slate-400 block font-bold text-[10px]">하차지 (사토장)</span>
                         <span className="font-black text-slate-800 text-sm">{selectedJobItem.dropoffName}</span>
@@ -1091,8 +1096,8 @@ export default function DropoffSoilSettlementManagement({
                       <Truck className="w-4 h-4 text-blue-600" />
                       토사 스펙 및 반입 대수 산출
                     </h4>
-                    <div className="border border-slate-200 rounded-xl overflow-hidden">
-                      <table className="w-full text-xs">
+                    <div className="border border-slate-200 rounded-xl overflow-x-auto">
+                      <table className="w-full min-w-[460px] text-xs whitespace-nowrap">
                         <thead className="bg-slate-100 text-slate-600 font-bold border-b border-slate-200">
                           <tr>
                             <th className="py-2.5 px-3 text-left">토사 종류</th>
@@ -1127,21 +1132,21 @@ export default function DropoffSoilSettlementManagement({
                   <div className="bg-emerald-50/40 p-4 rounded-xl border border-emerald-200 space-y-2">
                     <h4 className="text-xs font-black text-emerald-900">정산 금액 회계 명세 (거래명세서 연동 기준)</h4>
                     <div className="space-y-1.5 text-xs font-bold pt-1">
-                      <div className="flex justify-between text-slate-600">
+                      <div className="flex justify-between gap-2 text-slate-600">
                         <span>순수 흙값 공급가액 (부가세 미포함):</span>
-                        <span className="font-mono font-black text-slate-800">
+                        <span className="font-mono font-black text-slate-800 whitespace-nowrap shrink-0">
                           ₩ {selectedJobItem.totalAmount.toLocaleString()}
                         </span>
                       </div>
-                      <div className="flex justify-between text-slate-600">
+                      <div className="flex justify-between gap-2 text-slate-600">
                         <span>부가가치세 (10% 별도):</span>
-                        <span className="font-mono font-black text-slate-800">
+                        <span className="font-mono font-black text-slate-800 whitespace-nowrap shrink-0">
                           ₩ {Math.floor(selectedJobItem.totalAmount * 0.1).toLocaleString()}
                         </span>
                       </div>
-                      <div className="pt-2 border-t border-emerald-200 flex justify-between items-center text-sm font-black text-emerald-950">
-                        <span>총 정산 합계액 (부가세 포함):</span>
-                        <span className="text-lg text-emerald-700 font-mono">
+                      <div className="pt-2 border-t border-emerald-200 flex justify-between items-center gap-2 text-xs sm:text-sm font-black text-emerald-950">
+                        <span className="whitespace-nowrap">총 정산 합계액 (부가세 포함):</span>
+                        <span className="text-base sm:text-lg text-emerald-700 font-mono whitespace-nowrap shrink-0">
                           ₩ {(selectedJobItem.totalAmount + Math.floor(selectedJobItem.totalAmount * 0.1)).toLocaleString()}
                         </span>
                       </div>
@@ -1170,7 +1175,7 @@ export default function DropoffSoilSettlementManagement({
                   )}
 
                   {/* 5. 정산 처리 액션 버튼 */}
-                  <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-2">
+                  <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-end gap-2">
                     {selectedJobItem.status === "정산 검토" && (
                       <>
                         {selectedJobItem.payerType === "SITE_RECEIVES" ? (
@@ -1178,14 +1183,14 @@ export default function DropoffSoilSettlementManagement({
                             type="button"
                             disabled={isProcessing}
                             onClick={() => handleUpdateStatus([selectedJobItem], "SETTLEMENT_PAID", "송금 완료 확인")}
-                            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95"
+                            className="w-full sm:w-auto px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95 text-center whitespace-nowrap"
                           >
                             송금 완료 확인 (토사매입비 지급)
                           </button>
                         ) : (
-                          <div className="px-4 py-2 bg-amber-50 text-amber-800 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                            <Clock className="w-4 h-4 text-amber-600" />
-                            현장 송금 대기 중 (현장이 송금 완료 후 수령 확인 가능)
+                          <div className="w-full sm:w-auto px-4 py-2.5 bg-amber-50 text-amber-800 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                            <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                            <span>현장 송금 대기 중 (현장이 송금 완료 후 수령 확인 가능)</span>
                           </div>
                         )}
 
@@ -1196,7 +1201,7 @@ export default function DropoffSoilSettlementManagement({
                             setDisputeInputReason(selectedJobItem.disputeReason || "");
                             setDisputeInputAmount(selectedJobItem.disputeAmount ? String(selectedJobItem.disputeAmount) : "");
                           }}
-                          className="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 text-xs font-black rounded-xl transition-all"
+                          className="w-full sm:w-auto px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-300 text-xs font-black rounded-xl transition-all text-center whitespace-nowrap"
                         >
                           이의제기 / 정산 보류
                         </button>
@@ -1210,15 +1215,15 @@ export default function DropoffSoilSettlementManagement({
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleUpdateStatus([selectedJobItem], "SETTLEMENT_CONFIRMED", "입금 수령 확인")}
-                          className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-1.5"
+                          className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
-                          <CheckCircle2 className="w-4 h-4" />
+                          <CheckCircle2 className="w-4 h-4 shrink-0" />
                           입금 수령 확인
                         </button>
                       ) : (
-                        <div className="px-4 py-2 bg-amber-50 text-amber-800 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-amber-600" />
-                          송금 완료됨 (상대방 입금 확인 대기 중)
+                        <div className="w-full sm:w-auto px-4 py-2.5 bg-amber-50 text-amber-800 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                          <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                          <span>송금 완료됨 (상대방 입금 확인 대기 중)</span>
                         </div>
                       )
                     )}
@@ -1229,20 +1234,20 @@ export default function DropoffSoilSettlementManagement({
                         type="button"
                         disabled={isProcessing}
                         onClick={() => handleUpdateStatus([selectedJobItem], "COMPLETED", "최종 정산 마감 확정")}
-                        className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-1.5"
+                        className="w-full sm:w-auto px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black rounded-xl transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 whitespace-nowrap"
                       >
-                        <CheckCircle2 className="w-4 h-4" />
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
                         최종 마감 확정 (이력으로 이동)
                       </button>
                     )}
 
                     {selectedJobItem.status === "이의제기" && (
-                      <div className="flex items-center gap-2">
+                      <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                         <button
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleUpdateStatus([selectedJobItem], "CLOSED", "보류 해제 (정산 재검토)")}
-                          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black rounded-xl transition-all"
+                          className="w-full sm:w-auto px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-black rounded-xl transition-all text-center whitespace-nowrap"
                         >
                           보류 해제 (정산 재검토)
                         </button>
@@ -1250,7 +1255,7 @@ export default function DropoffSoilSettlementManagement({
                           type="button"
                           disabled={isProcessing}
                           onClick={() => handleUpdateStatus([selectedJobItem], "COMPLETED", "상호 협의 종결 마감")}
-                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl transition-all"
+                          className="w-full sm:w-auto px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black rounded-xl transition-all text-center whitespace-nowrap"
                         >
                           협의 종결 (최종 마감)
                         </button>
@@ -1286,7 +1291,7 @@ export default function DropoffSoilSettlementManagement({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[960px] text-left border-collapse whitespace-nowrap">
               <thead>
                 <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] font-black text-slate-600 uppercase tracking-wider">
                   <th className="py-3 px-3 w-12 text-center">순번</th>

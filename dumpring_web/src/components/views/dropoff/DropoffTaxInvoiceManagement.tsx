@@ -289,53 +289,53 @@ export default function DropoffTaxInvoiceManagement({
       </div>
 
       {/* 2. KPI 대시보드 */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
           <span className="text-[11px] font-bold text-slate-500 block">정산 연계 상차지(현장)</span>
-          <div className="flex items-baseline justify-between">
-            <span className="text-xl font-black text-slate-900">{summary.total_sites}개 현장</span>
-            <span className="text-xs font-extrabold text-blue-600">총 {summary.total_tickets} 배차건</span>
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+            <span className="text-xl font-black text-slate-900 whitespace-nowrap">{summary.total_sites}개 현장</span>
+            <span className="text-[11px] sm:text-xs font-extrabold text-blue-600 whitespace-nowrap">총 {summary.total_tickets} 배차건</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
           <span className="text-[11px] font-bold text-slate-500 block">합계 공급가액 / VAT</span>
-          <div className="flex items-baseline justify-between">
-            <span className="text-xl font-black text-slate-900">₩{summary.total_supply_price.toLocaleString()}</span>
-            <span className="text-xs font-bold text-slate-500">+₩{summary.total_vat.toLocaleString()}</span>
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+            <span className="text-lg sm:text-xl font-black text-slate-900 whitespace-nowrap">₩{summary.total_supply_price.toLocaleString()}</span>
+            <span className="text-[11px] sm:text-xs font-bold text-slate-500 whitespace-nowrap">+₩{summary.total_vat.toLocaleString()}</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border-2 border-slate-300 shadow-sm space-y-1">
           <span className="text-[11px] font-bold text-slate-500 block">총 정산 합계금액</span>
           <div className="flex items-baseline justify-between">
-            <span className="text-xl font-black text-blue-700">₩{summary.total_amount.toLocaleString()}원</span>
+            <span className="text-lg sm:text-xl font-black text-blue-700 whitespace-nowrap">₩{summary.total_amount.toLocaleString()}원</span>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50/40 shadow-sm space-y-1">
-          <span className="text-[11px] font-extrabold text-emerald-800 block flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="bg-white p-3.5 sm:p-4 rounded-xl border-2 border-emerald-300 bg-emerald-50/40 shadow-sm space-y-1">
+          <span className="text-[11px] font-extrabold text-emerald-800 flex items-center gap-1 whitespace-nowrap">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
             반입 실거래 대사 완료
           </span>
-          <div className="flex items-baseline justify-between">
-            <span className="text-xl font-black text-emerald-900">{summary.total_sites}곳 완료</span>
-            <span className="text-xs font-black text-emerald-700">명세서 출력 가능</span>
+          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+            <span className="text-xl font-black text-emerald-900 whitespace-nowrap">{summary.total_sites}곳 완료</span>
+            <span className="text-[11px] sm:text-xs font-black text-emerald-700 whitespace-nowrap">명세서 출력 가능</span>
           </div>
         </div>
       </div>
 
       {/* 3. 검색 및 필터 컨트롤 바 */}
-      <div className="bg-white p-5 rounded-2xl border-2 border-slate-300 shadow-sm space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl border-2 border-slate-300 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="w-full sm:w-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
             {/* 하차지 선택 */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-slate-700">관할 사토장:</span>
+            <div className="w-full sm:w-auto flex items-center gap-2">
+              <span className="w-16 sm:w-auto text-xs font-black text-slate-700 shrink-0 whitespace-nowrap">관할 사토장:</span>
               <select
                 value={selectedDropoffId}
                 onChange={(e) => setSelectedDropoffId(e.target.value ? Number(e.target.value) : "")}
-                className="px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="flex-1 sm:flex-initial min-w-0 px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
               >
                 <option value="">전체 사토장 통합</option>
                 {registeredDropoffList.map((d) => (
@@ -347,24 +347,24 @@ export default function DropoffTaxInvoiceManagement({
             </div>
 
             {/* 정산 연월 */}
-            <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-slate-500" />
-              <span className="text-xs font-black text-slate-700">정산 연월:</span>
+            <div className="w-full sm:w-auto flex items-center gap-2">
+              <Calendar className="hidden sm:inline-block w-4 h-4 text-slate-500 shrink-0" />
+              <span className="w-16 sm:w-auto text-xs font-black text-slate-700 shrink-0 whitespace-nowrap">정산 연월:</span>
               <input
                 type="month"
                 value={selectedYearMonth}
                 onChange={(e) => setSelectedYearMonth(e.target.value)}
-                className="px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="flex-1 sm:flex-initial min-w-0 px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
             {/* 거래 유형 필터 */}
-            <div className="flex items-center gap-2 border-l-2 border-slate-200 pl-3">
-              <span className="text-xs font-black text-slate-700">거래 구분:</span>
+            <div className="w-full sm:w-auto flex items-center gap-2 sm:border-l-2 sm:border-slate-200 sm:pl-3">
+              <span className="w-16 sm:w-auto text-xs font-black text-slate-700 shrink-0 whitespace-nowrap">거래 구분:</span>
               <select
                 value={taxTypeFilter}
                 onChange={(e) => setTaxTypeFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="flex-1 sm:flex-initial min-w-0 px-3 py-1.5 text-xs font-bold rounded-lg border-2 border-slate-300 bg-white text-slate-900 focus:border-blue-600 focus:outline-none"
               >
                 <option value="ALL">전체 구분</option>
                 <option value="SALES">매출</option>
@@ -374,8 +374,8 @@ export default function DropoffTaxInvoiceManagement({
           </div>
 
           {/* 검색창 및 새로고침 */}
-          <div className="flex items-center gap-2">
-            <div className="relative">
+          <div className="w-full sm:w-auto flex items-center gap-2">
+            <div className="relative flex-1 sm:flex-initial">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -389,7 +389,7 @@ export default function DropoffTaxInvoiceManagement({
               type="button"
               onClick={fetchDropoffTaxInvoices}
               disabled={isLoading}
-              className="px-3 py-1.5 text-xs font-black bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 text-xs font-black bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg border border-slate-300 flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
             >
               <RotateCcw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
               새로고침
@@ -410,7 +410,7 @@ export default function DropoffTaxInvoiceManagement({
 
       {/* 4. 메인 테이블 */}
       <div className="bg-white rounded-2xl border-2 border-slate-300 shadow-sm overflow-hidden space-y-0">
-        <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div className="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
           <span className="text-xs font-black text-slate-800">
             상차지(공사현장)별 B2B 정산 및 전자세금계산서 목록 ({filteredInvoices.length}개 현장)
           </span>
@@ -525,45 +525,45 @@ export default function DropoffTaxInvoiceManagement({
       {mounted && detailModalItem && createPortal(
         <div className="fixed inset-0 z-[99999] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-scaleUp space-y-0 text-slate-800 my-auto flex flex-col max-h-[90vh]">
-            <div className="flex items-center justify-between px-6 py-4 sm:py-5 border-b border-slate-200 bg-slate-50 shrink-0">
-              <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-blue-600" />
-                <div>
-                  <h3 className="font-black text-base text-slate-900">
-                    토사 반입 거래명세서 (e-Ticket 집계표)
+            <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-5 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FileText className="w-5 h-5 text-blue-600 shrink-0" />
+                <div className="min-w-0">
+                  <h3 className="font-black text-sm sm:text-base text-slate-900 truncate">
+                    토사 반입 거래명세서<span className="hidden sm:inline"> (전자전표 집계표)</span>
                   </h3>
-                  <p className="text-[11px] text-slate-500 font-semibold">
-                    GPS 상·하차 전표 실거래 검증 기반 토사 반입 실적 및 정산 내역입니다.
+                  <p className="text-[11px] text-slate-500 font-semibold truncate">
+                    상·하차 전표 실거래 검증 기반 토사 반입 실적 및 정산 내역
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setDetailModalItem(null)}
-                className="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-600 flex items-center justify-center font-bold text-xs active:scale-90 transition-all"
+                className="w-8 h-8 rounded-full bg-slate-200/70 hover:bg-slate-300 text-slate-600 flex items-center justify-center font-bold text-xs active:scale-90 transition-all shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+            <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[75vh] overflow-y-auto">
               {/* 1. 거래 기본 정보 (상차지 vs 하차지) */}
-              <div className="grid grid-cols-2 gap-3 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
                   <span className="text-[11px] font-black text-slate-700 block border-b border-slate-200 pb-1">
                     공사현장 (상차지)
                   </span>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">현장명:</span>
-                    <span className="font-extrabold text-slate-900">{detailModalItem.site_name || "현장"}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">현장명:</span>
+                    <span className="font-extrabold text-slate-900 text-right">{detailModalItem.site_name || "현장"}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">발주사:</span>
-                    <span className="font-extrabold text-slate-900">{detailModalItem.company_name || "-"}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">발주사:</span>
+                    <span className="font-extrabold text-slate-900 text-right">{detailModalItem.company_name || "-"}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">사업자번호:</span>
-                    <span className="font-mono font-bold text-slate-800">{detailModalItem.business_number || "-"}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">사업자번호:</span>
+                    <span className="font-mono font-bold text-slate-800 text-right">{detailModalItem.business_number || "-"}</span>
                   </div>
                 </div>
 
@@ -571,17 +571,17 @@ export default function DropoffTaxInvoiceManagement({
                   <span className="text-[11px] font-black text-slate-700 block border-b border-slate-200 pb-1">
                     사토장 (하차지)
                   </span>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">하차 사토장명:</span>
-                    <span className="font-extrabold text-slate-900">{detailModalItem.dropoff_name}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">하차 사토장명:</span>
+                    <span className="font-extrabold text-slate-900 text-right">{detailModalItem.dropoff_name}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">사토 인허가 번호:</span>
-                    <span className="font-mono font-bold text-blue-700">{detailModalItem.permit_number || "-"}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">사토 인허가 번호:</span>
+                    <span className="font-mono font-bold text-blue-700 text-right">{detailModalItem.permit_number || "-"}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-500 font-bold">거래 구분:</span>
-                    <span className="font-black text-slate-900">{detailModalItem.tax_type_label}</span>
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-500 font-bold shrink-0">거래 구분:</span>
+                    <span className="font-black text-slate-900 text-right">{detailModalItem.tax_type_label}</span>
                   </div>
                 </div>
               </div>
@@ -664,16 +664,16 @@ export default function DropoffTaxInvoiceManagement({
 
               {/* 4. 개별 운행/반입 티켓 목록 */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black text-slate-800">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <span className="text-xs font-black text-slate-800 whitespace-nowrap">
                     개별 반입 전표 목록 ({detailModalItem.tickets_detail.length}건)
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-500">
+                  <span className="text-[11px] font-semibold text-slate-500 break-keep">
                     ※ '반입 검수 완료'된 전표만 정산 금액에 합산됩니다.
                   </span>
                 </div>
-                <div className="border border-slate-200 rounded-xl overflow-hidden max-h-56 overflow-y-auto">
-                  <table className="w-full text-left text-xs border-collapse">
+                <div className="border border-slate-200 rounded-xl overflow-x-auto max-h-56 overflow-y-auto">
+                  <table className="w-full min-w-[440px] text-left text-xs border-collapse whitespace-nowrap">
                     <thead className="sticky top-0 bg-slate-100 z-10">
                       <tr className="text-slate-600 font-bold border-b border-slate-200">
                         <th className="py-2 px-3">전표 번호</th>
@@ -716,23 +716,23 @@ export default function DropoffTaxInvoiceManagement({
               </p>
             </div>
 
-            <div className="px-6 py-3.5 bg-slate-100 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500 font-mono">
+            <div className="px-4 sm:px-6 py-3.5 bg-slate-100 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+              <span className="text-xs font-bold text-slate-500 font-mono whitespace-nowrap">
                 출력 일자: {new Date().toISOString().split("T")[0]}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow flex items-center gap-1.5 transition-all"
+                  className="flex-1 sm:flex-initial px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow flex items-center justify-center gap-1.5 whitespace-nowrap transition-all"
                 >
-                  <Printer className="w-4 h-4" />
+                  <Printer className="w-4 h-4 shrink-0" />
                   명세서 인쇄 (A4)
                 </button>
                 <button
                   type="button"
                   onClick={() => setDetailModalItem(null)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold"
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold whitespace-nowrap shrink-0"
                 >
                   닫기
                 </button>

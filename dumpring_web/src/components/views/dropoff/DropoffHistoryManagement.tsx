@@ -449,12 +449,12 @@ export default function DropoffHistoryManagement({
             <User className="w-5 h-5" />
           </div>
         </div>
-        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between">
-          <div>
+        <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-between gap-2">
+          <div className="min-w-0">
             <p className="text-[11px] font-bold text-slate-400">누적 반입 흙값 합계</p>
-            <p className="text-2xl font-black text-slate-900 mt-0.5">₩ {stats.totalAmount.toLocaleString()}</p>
+            <p className="text-lg sm:text-2xl font-black text-slate-900 mt-0.5 whitespace-nowrap">₩{stats.totalAmount.toLocaleString()}</p>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold shrink-0">
             ₩
           </div>
         </div>
@@ -563,34 +563,35 @@ export default function DropoffHistoryManagement({
       {/* 4. 반입 운행 이력 테이블 목록 */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
             <div className="flex items-center gap-1.5">
-              <FileText className="w-4 h-4 text-emerald-600" />
-              <h3 className="font-extrabold text-xs text-slate-800 uppercase tracking-wider">
+              <FileText className="w-4 h-4 text-emerald-600 shrink-0" />
+              <h3 className="font-extrabold text-xs text-slate-800 uppercase tracking-wider whitespace-nowrap">
                 토사 반입 운행 이력 ({filteredTickets.length}건)
               </h3>
             </div>
 
             {/* 운행/검수 상태별 빠른 필터 탭 */}
-            <div className="w-full sm:w-auto max-w-full overflow-x-auto flex items-center bg-slate-200/60 p-0.5 rounded-lg text-[11px] font-bold">
+            <div className="w-full sm:w-auto grid grid-cols-4 sm:inline-flex items-center gap-0.5 bg-slate-200/60 p-0.5 rounded-lg text-[11px] font-bold">
               {(
                 [
-                  { key: "ALL", label: "전체" },
-                  { key: "COMPLETED", label: "반입확정(완료)" },
-                  { key: "IN_PROGRESS", label: "운행/상차중" },
-                  { key: "REJECTED", label: "반입거부(회차)" },
+                  { key: "ALL", label: "전체", shortLabel: "전체" },
+                  { key: "COMPLETED", label: "반입확정(완료)", shortLabel: "완료" },
+                  { key: "IN_PROGRESS", label: "운행/상차중", shortLabel: "운행중" },
+                  { key: "REJECTED", label: "반입거부(회차)", shortLabel: "거부" },
                 ] as const
               ).map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setStatusFilter(tab.key)}
-                  className={`px-2.5 py-1 rounded-md transition-all ${statusFilter === tab.key
+                  className={`px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-md transition-all text-center whitespace-nowrap ${statusFilter === tab.key
                     ? "bg-white text-slate-900 shadow-sm font-extrabold"
                     : "text-slate-600 hover:text-slate-900"
                     }`}
                 >
-                  {tab.label}
+                  <span className="sm:hidden">{tab.shortLabel}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               ))}
             </div>
@@ -711,18 +712,20 @@ export default function DropoffHistoryManagement({
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-slate-900/65 backdrop-blur-sm animate-fadeIn p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-scaleUp my-auto flex flex-col">
             {/* Modal Header */}
-            <div className="bg-slate-900 text-white p-5 flex justify-between items-center">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black">
+            <div className="bg-slate-900 text-white p-4 sm:p-5 flex justify-between items-center gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="font-black text-sm tracking-tight flex items-center gap-2">
-                    디지털 전자송장 (토사 반입 증빙 전표)
+                <div className="min-w-0">
+                  <h3 className="font-black text-sm tracking-tight flex items-center gap-2 flex-wrap">
+                    <span className="whitespace-nowrap">
+                      디지털 전자송장<span className="hidden sm:inline"> (토사 반입 증빙 전표)</span>
+                    </span>
                     {(() => {
                       const badge = getStatusBadgeInfo(selectedInvoiceTicket.status);
                       return (
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${badge.className}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold border whitespace-nowrap shrink-0 ${badge.className}`}>
                           {badge.label}
                         </span>
                       );
@@ -837,8 +840,8 @@ export default function DropoffHistoryManagement({
                 {/* 상차지 서명 */}
                 <div className="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm text-center">
                   <div className="text-[10px] font-extrabold text-slate-400 mb-1">상차지 현장 반출 확인 서명</div>
-                  <div className="h-20 bg-slate-50 border border-dashed border-slate-200 rounded-xl flex items-center justify-center overflow-hidden">
-                    <span className="font-serif italic font-black text-lg text-slate-700 transform -rotate-3 select-none">
+                  <div className="h-20 bg-slate-50 border border-dashed border-slate-200 rounded-xl flex items-center justify-center overflow-hidden px-2">
+                    <span className="font-serif italic font-black text-sm sm:text-lg text-slate-700 transform -rotate-3 select-none whitespace-nowrap">
                       현장소장 (확인인)
                     </span>
                   </div>
@@ -850,8 +853,8 @@ export default function DropoffHistoryManagement({
                   <div className="text-[10px] font-extrabold text-slate-400 mb-1">하차지 사토장 반입 검수 서명</div>
                   {getStatusBadgeInfo(selectedInvoiceTicket.status).isCompleted ? (
                     <>
-                      <div className="h-20 bg-emerald-50/50 border border-dashed border-emerald-200 rounded-xl flex items-center justify-center overflow-hidden">
-                        <span className="font-serif italic font-black text-lg text-emerald-800 transform rotate-2 select-none">
+                      <div className="h-20 bg-emerald-50/50 border border-dashed border-emerald-200 rounded-xl flex items-center justify-center overflow-hidden px-2">
+                        <span className="font-serif italic font-black text-sm sm:text-lg text-emerald-800 transform rotate-2 select-none whitespace-nowrap">
                           사토장 검수원 (인)
                         </span>
                       </div>
@@ -887,23 +890,23 @@ export default function DropoffHistoryManagement({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-100/70 border-t border-slate-200 flex justify-between items-center">
-              <span className="text-[11px] text-slate-500 font-medium">
+            <div className="p-4 bg-slate-100/70 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <span className="text-[11px] text-slate-500 font-medium break-keep">
                 * 위변조 방지 전자 타임스탬프가 적용된 법적 전자송장 원본 문서입니다.
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5"
+                  className="flex-1 sm:flex-initial px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white font-extrabold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
-                  <Printer className="w-3.5 h-3.5" />
+                  <Printer className="w-3.5 h-3.5 shrink-0" />
                   송장 인쇄
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedInvoiceTicket(null)}
-                  className="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold text-xs rounded-xl transition-all"
+                  className="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-extrabold text-xs rounded-xl transition-all whitespace-nowrap shrink-0"
                 >
                   닫기
                 </button>

@@ -809,15 +809,15 @@ export function DropoffAnnouncementManagement({
       {mounted && isReqModalOpen && createPortal(
         <div className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-[99999] flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl border border-slate-100 max-w-xl w-full p-8 shadow-2xl space-y-6 animate-scaleUp max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <div>
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+              <div className="min-w-0">
                 <h3 className="font-black text-base text-slate-900">{editingRequest ? "토사 반입 수용 공고 수정" : "신규 토사 반입 수용 공고 등록"}</h3>
-                <p className="text-[10px] text-slate-400 mt-1">{editingRequest ? "선택한 수용 공고의 상세 조건 및 사양을 수정합니다." : "하차지가 수용 가능한 토사 사양 및 비용 정보를 입력하여 공고를 등록합니다."}</p>
+                <p className="text-[10px] text-slate-400 mt-1 break-keep">{editingRequest ? "선택한 수용 공고의 상세 조건 및 사양을 수정합니다." : "하차지가 수용 가능한 토사 사양 및 비용 정보를 입력하여 공고를 등록합니다."}</p>
               </div>
               <button
                 type="button"
                 onClick={() => { setIsReqModalOpen(false); setEditingRequest(null); }}
-                className="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-lg font-black transition-colors"
+                className="w-8 h-8 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-lg font-black transition-colors shrink-0"
               >
                 &times;
               </button>

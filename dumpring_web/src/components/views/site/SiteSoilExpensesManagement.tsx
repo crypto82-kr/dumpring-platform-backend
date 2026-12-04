@@ -783,8 +783,8 @@ export default function SiteSoilExpensesManagement({
 
             {/* 일괄 처리 버튼: 1단계에서는 송금/수령확인 처리, 2단계에서는 최종 마감 확정 처리 */}
             {selectedBatchJobIds.size > 0 && (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-600">
+              <div className="w-full sm:w-auto flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-600 whitespace-nowrap shrink-0">
                   선택 <strong className="text-blue-600 font-black">{selectedBatchJobIds.size}</strong>건
                 </span>
                 {processSubTab === "PENDING" && (() => {

@@ -241,3 +241,19 @@ table td span[class*="rounded"] {
     flex-shrink: 0;
   }
 }
+
+/* 모달/팝업 오픈 시 뒷배경(메인 화면) 스크롤 관통(Scroll Chaining) 전역 차단 */
+html:has(.fixed.inset-0[class*="z-"]),
+body:has(.fixed.inset-0[class*="z-"]) {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+.fixed.inset-0[class*="z-"] {
+  overscroll-behavior: contain;
+}
+
+.fixed.inset-0[class*="z-"] .overflow-y-auto {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
