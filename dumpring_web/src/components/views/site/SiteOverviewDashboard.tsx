@@ -20,7 +20,117 @@ import {
   PieChart,
   Gauge,
   TrendingUp,
+  SlidersHorizontal,
+  ArrowUp,
+  ArrowDown,
+  Map as MapIcon,
 } from "lucide-react";
+import { SiteLiveControlMap } from "./SiteLiveControlMap";
+
+const CHART_WIDGETS = [
+  { id: "stacked_bar", label: "배차 진행 구성", typeLabel: "누적 막대" },
+  { id: "hourly_bar", label: "시간대별 토사 반출량", typeLabel: "세로 막대" },
+  { id: "soil_donut", label: "토사 종류별 반출 비율", typeLabel: "도넛 차트" },
+  { id: "gauges", label: "달성률 · 배차 매칭률", typeLabel: "게이지" },
+  { id: "multi_line", label: "시간대별 토사 반출 추이", typeLabel: "멀티 선형" },
+  { id: "scatter_radar", label: "기사 이동 이상 감지", typeLabel: "분포도" },
+  { id: "dropoff_hbar", label: "하차지별 금일 반출량", typeLabel: "가로 막대" },
+  { id: "congestion_heatmap", label: "시간대별 하차지 혼잡도", typeLabel: "히트맵" },
+] as const;
+
+const MAX_VISIBLE_CHARTS = 4;
+const SLOT_POSITION_LABELS = ["1 · 좌상", "2 · 우상", "3 · 좌하", "4 · 우하"];
+const MAP_SLOT_POSITION_LABELS = ["1 · 우상", "2 · 우하"];
+const DEFAULT_CHART_IDS = ["stacked_bar", "hourly_bar", "soil_donut", "scatter_radar"];
+const CHART_STORAGE_KEY = "dumpring_site_visible_charts_v2";
+const LAYOUT_MODE_STORAGE_KEY = "dumpring_site_layout_mode_v1";
+type DashboardLayoutMode = "CHARTS_ONLY" | "MAP_AND_CHARTS";
+
+function renderChartThumbnail(id: string) {
+  switch (id) {
+    case "stacked_bar":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <rect x="3" y="10" width="22" height="12" rx="2" fill="#10b981" />
+          <rect x="26" y="10" width="14" height="12" rx="2" fill="#06b6d4" />
+          <rect x="41" y="10" width="7" height="12" rx="2" fill="#f59e0b" />
+          <rect x="49" y="10" width="4" height="12" rx="2" fill="#f43f5e" />
+        </svg>
+      );
+    case "hourly_bar":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <rect x="5" y="18" width="6" height="10" rx="1.5" fill="#38bdf8" />
+          <rect x="14" y="12" width="6" height="16" rx="1.5" fill="#0ea5e9" />
+          <rect x="23" y="6" width="6" height="22" rx="1.5" fill="#0284c7" />
+          <rect x="32" y="10" width="6" height="18" rx="1.5" fill="#0ea5e9" />
+          <rect x="41" y="15" width="6" height="13" rx="1.5" fill="#38bdf8" />
+        </svg>
+      );
+    case "soil_donut":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <circle cx="28" cy="16" r="11" fill="none" stroke="#e2e8f0" strokeWidth="5" />
+          <circle cx="28" cy="16" r="11" fill="none" stroke="#10b981" strokeWidth="5" strokeDasharray="28 69" strokeDashoffset="0" />
+          <circle cx="28" cy="16" r="11" fill="none" stroke="#3b82f6" strokeWidth="5" strokeDasharray="20 69" strokeDashoffset="-28" />
+          <circle cx="28" cy="16" r="11" fill="none" stroke="#f59e0b" strokeWidth="5" strokeDasharray="14 69" strokeDashoffset="-48" />
+        </svg>
+      );
+    case "gauges":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <path d="M 8 24 A 10 10 0 0 1 26 24" fill="none" stroke="#e2e8f0" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M 8 24 A 10 10 0 0 1 22 15" fill="none" stroke="#10b981" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M 30 24 A 10 10 0 0 1 48 24" fill="none" stroke="#e2e8f0" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M 30 24 A 10 10 0 0 1 45 16" fill="none" stroke="#06b6d4" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "multi_line":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <polyline points="4,24 16,18 28,20 40,10 52,12" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points="4,26 16,22 28,14 40,16 52,8" fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <polyline points="4,28 16,25 28,24 40,21 52,18" fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case "scatter_radar":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <line x1="6" y1="27" x2="50" y2="27" stroke="#cbd5e1" strokeWidth="1" />
+          <circle cx="14" cy="24" r="2.5" fill="#10b981" />
+          <circle cx="24" cy="24" r="2.5" fill="#10b981" />
+          <circle cx="34" cy="17" r="2.5" fill="#f59e0b" />
+          <circle cx="43" cy="9" r="3" fill="#f43f5e" />
+          <circle cx="19" cy="14" r="2.5" fill="#f59e0b" />
+        </svg>
+      );
+    case "dropoff_hbar":
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <rect x="6" y="5" width="42" height="5" rx="2" fill="#06b6d4" />
+          <rect x="6" y="13.5" width="32" height="5" rx="2" fill="#3b82f6" />
+          <rect x="6" y="22" width="22" height="5" rx="2" fill="#6366f1" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 56 32" className="w-14 h-8 shrink-0">
+          <rect x="6" y="5" width="9" height="6" rx="1" fill="#bae6fd" />
+          <rect x="17" y="5" width="9" height="6" rx="1" fill="#38bdf8" />
+          <rect x="28" y="5" width="9" height="6" rx="1" fill="#0284c7" />
+          <rect x="39" y="5" width="9" height="6" rx="1" fill="#f59e0b" />
+          <rect x="6" y="13" width="9" height="6" rx="1" fill="#38bdf8" />
+          <rect x="17" y="13" width="9" height="6" rx="1" fill="#f59e0b" />
+          <rect x="28" y="13" width="9" height="6" rx="1" fill="#f43f5e" />
+          <rect x="39" y="13" width="9" height="6" rx="1" fill="#0284c7" />
+          <rect x="6" y="21" width="9" height="6" rx="1" fill="#e0f2fe" />
+          <rect x="17" y="21" width="9" height="6" rx="1" fill="#bae6fd" />
+          <rect x="28" y="21" width="9" height="6" rx="1" fill="#38bdf8" />
+          <rect x="39" y="21" width="9" height="6" rx="1" fill="#0284c7" />
+        </svg>
+      );
+  }
+}
 
 interface SiteOverviewDashboardProps {
   registeredSiteList?: any[];
@@ -75,6 +185,89 @@ export default function SiteOverviewDashboard({
     Array<{ timeLabel: string; values: number[] }>
   >([]);
   const [emergencySimMode, setEmergencySimMode] = useState<boolean>(true);
+  const [isWidgetSettingsOpen, setIsWidgetSettingsOpen] = useState<boolean>(false);
+  const [layoutMode, setLayoutMode] = useState<DashboardLayoutMode>(() => {
+    if (typeof window === "undefined") return "CHARTS_ONLY";
+    try {
+      const saved = localStorage.getItem(LAYOUT_MODE_STORAGE_KEY);
+      if (saved === "MAP_AND_CHARTS" || saved === "CHARTS_ONLY") return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return "CHARTS_ONLY";
+  });
+
+  const handleChangeLayoutMode = (mode: DashboardLayoutMode) => {
+    setLayoutMode(mode);
+    try {
+      localStorage.setItem(LAYOUT_MODE_STORAGE_KEY, mode);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const maxAllowedCharts = layoutMode === "MAP_AND_CHARTS" ? 2 : MAX_VISIBLE_CHARTS;
+  const activeSlotLabels = layoutMode === "MAP_AND_CHARTS" ? MAP_SLOT_POSITION_LABELS : SLOT_POSITION_LABELS;
+
+  const [visibleCharts, setVisibleCharts] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [...DEFAULT_CHART_IDS];
+    try {
+      const saved = localStorage.getItem(CHART_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed.slice(0, MAX_VISIBLE_CHARTS);
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return [...DEFAULT_CHART_IDS];
+  });
+
+  const activeVisibleCharts = visibleCharts.slice(0, maxAllowedCharts);
+
+  const saveVisibleCharts = (next: string[]) => {
+    try {
+      localStorage.setItem(CHART_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleToggleChartWidget = (id: string) => {
+    setVisibleCharts((prev) => {
+      const currentActive = prev.slice(0, maxAllowedCharts);
+      if (currentActive.includes(id)) {
+        const next = currentActive.filter((item) => item !== id);
+        saveVisibleCharts(next);
+        return next;
+      }
+      if (currentActive.length >= maxAllowedCharts) {
+        return currentActive;
+      }
+      const next = [...currentActive, id];
+      saveVisibleCharts(next);
+      return next;
+    });
+  };
+
+  const handleMoveChartWidget = (id: string, direction: -1 | 1) => {
+    setVisibleCharts((prev) => {
+      const currentActive = prev.slice(0, maxAllowedCharts);
+      const idx = currentActive.indexOf(id);
+      const targetIdx = idx + direction;
+      if (idx < 0 || targetIdx < 0 || targetIdx >= currentActive.length) return currentActive;
+      const next = [...currentActive];
+      [next[idx], next[targetIdx]] = [next[targetIdx], next[idx]];
+      saveVisibleCharts(next);
+      return next;
+    });
+  };
+
+  const handleResetChartWidgets = () => {
+    const defaults = DEFAULT_CHART_IDS.slice(0, maxAllowedCharts);
+    setVisibleCharts(defaults);
+    saveVisibleCharts(defaults);
+  };
   // 상단 탭에서 선택한 단일 현장 기준 보기 (기본값: 첫 번째 현장 1곳 기준, "ALL" 선택 시 전체)
   const [selectedSiteFilter, setSelectedSiteFilter] = useState<string>("FIRST");
 
@@ -849,49 +1042,30 @@ export default function SiteOverviewDashboard({
             </span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 pl-2.5 border-l border-slate-200 overflow-hidden">
-            <button
-              type="button"
-              onClick={() => setSelectedSiteFilter("ALL")}
-              className={`px-2.5 py-1 rounded-lg border text-xs font-black transition-all whitespace-nowrap shrink-0 ${
-                activeSelectedSiteName === "ALL"
-                  ? "bg-cyan-500 text-slate-950 border-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.45)]"
-                  : "bg-slate-100 border-slate-200 text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              전체 현장 ({sitesTelemetry.length})
-            </button>
-            {sitesTelemetry.map((s) => {
-              const isSelected = activeSelectedSiteName === s.name;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSelectedSiteFilter(s.name)}
-                  className={`px-2.5 py-1 rounded-lg border text-xs font-black flex items-center gap-1.5 transition-all active:scale-95 whitespace-nowrap shrink-0 ${
-                    isSelected
-                      ? "bg-cyan-50 text-cyan-800 border-2 border-cyan-400 shadow-[0_0_14px_rgba(34,211,238,0.4)]"
-                      : s.hasCritical
-                      ? "bg-rose-600 text-white border-rose-300 animate-pulse"
-                      : s.hasWarning
-                      ? "bg-amber-50 border-amber-400 text-amber-800"
-                      : "bg-slate-100 border-slate-200 text-slate-600 hover:border-slate-300"
-                  }`}
-                >
-                  <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: s.hasCritical ? "#f43f5e" : s.palette.main }}
-                  />
-                  <span className="whitespace-nowrap">{s.name}</span>
-                  {s.hasCritical && (
-                    <span className="px-1.5 py-0.2 rounded bg-rose-50 text-rose-800 text-[10px] whitespace-nowrap shrink-0">
-                      회차 {s.divertCnt} · 미배차 {s.shortageCount}대
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          {/* 현장 선택 간소화: 다중 현장(관리자)은 드롭다운, 단일 현장(담당자)은 고정 뱃지 */}
+          {sitesTelemetry.length > 1 ? (
+            <div className="flex items-center pl-2 sm:pl-2.5 border-l border-slate-200 min-w-0">
+              <select
+                value={activeSelectedSiteName}
+                onChange={(e) => setSelectedSiteFilter(e.target.value)}
+                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200/70 border border-slate-300 text-xs font-black text-slate-800 focus:outline-none focus:border-cyan-500 cursor-pointer max-w-[160px] sm:max-w-[220px] truncate"
+                aria-label="관제 현장 선택"
+              >
+                <option value="ALL">전체 현장 ({sitesTelemetry.length}곳)</option>
+                {sitesTelemetry.map((s) => (
+                  <option key={s.id} value={s.name}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : sitesTelemetry.length === 1 ? (
+            <div className="hidden sm:flex items-center gap-1.5 pl-2.5 border-l border-slate-200">
+              <span className="px-2.5 py-1 rounded-lg bg-cyan-50 border border-cyan-300 text-xs font-black text-cyan-900 whitespace-nowrap">
+                {sitesTelemetry[0].name}
+              </span>
+            </div>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
@@ -908,30 +1082,20 @@ export default function SiteOverviewDashboard({
             <span className="whitespace-nowrap">시연 {emergencySimMode ? "켜짐" : "꺼짐"}</span>
           </button>
 
-          <div
-            className={`px-2 sm:px-2.5 py-1 rounded-lg border text-[11px] sm:text-xs font-black flex items-center gap-1 whitespace-nowrap shrink-0 ${
-              globalCounts.totalDiverts > 0
-                ? "bg-rose-600 text-white border-rose-300 animate-pulse"
-                : "bg-slate-100 text-slate-500 border-slate-200"
-            }`}
-          >
-            <span>회차 {globalCounts.totalDiverts}건</span>
-          </div>
-
-          <div
-            className={`hidden md:flex px-2.5 py-1 rounded-lg border text-xs font-black items-center gap-1 whitespace-nowrap shrink-0 ${
-              globalCounts.totalDelays > 0
-                ? "bg-amber-50 text-amber-800 border-amber-500/70"
-                : "bg-slate-100 text-slate-500 border-slate-200"
-            }`}
-          >
-            <span>검수지연 {globalCounts.totalDelays}건</span>
-          </div>
-
           <div className="hidden md:flex px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 font-mono text-xs text-cyan-700 items-center gap-1.5 whitespace-nowrap shrink-0">
             <Clock className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
             <span>{clockText}</span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setIsWidgetSettingsOpen(true)}
+            className="px-2 sm:px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-[11px] font-black flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors"
+            title="표시할 그래프 선택"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
+            <span>그래프 설정</span>
+          </button>
 
           <button
             type="button"
@@ -946,38 +1110,38 @@ export default function SiteOverviewDashboard({
       {/* ═══════════════════════════════════════════════════════════════════════════
           1-B. 최상단 4열 대형 실시간 KPI 요약 카드 (첨부 이미지 스타일 — 한눈에 들어오는 대형 숫자 + 아이콘)
          ═══════════════════════════════════════════════════════════════════════════ */}
-      <div className="shrink-0 bg-slate-50 border-b border-slate-200 px-4 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3.5 z-10">
+      <div className="shrink-0 bg-slate-50 border-b border-slate-200 px-4 py-3.5 lg:px-5 lg:py-4 grid grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4 z-10">
         {/* 1) 금일 배차 목표 */}
-        <div className="rounded-2xl bg-white border border-slate-200 px-4 sm:px-5 py-4 flex items-center justify-between gap-2 shadow-sm">
+        <div className="rounded-2xl bg-white border border-slate-200 px-4 sm:px-5 py-4 lg:px-6 lg:py-5 flex items-center justify-between gap-2 shadow-sm">
           <div className="min-w-0">
-            <span className="text-sm font-extrabold text-slate-500 block truncate">
+            <span className="text-sm lg:text-base font-extrabold text-slate-500 block truncate">
               {activeSelectedSiteName === "ALL" ? "전체 배차 목표" : `[${activeSelectedSiteName}] 배차 목표`}
             </span>
-            <div className="mt-1.5 flex items-baseline gap-1.5 font-mono">
-              <strong className="text-4xl font-black text-slate-900 tracking-tight">{globalCounts.totalPlannedTrucks}</strong>
-              <span className="text-base font-bold text-slate-600">대</span>
+            <div className="mt-1.5 lg:mt-2 flex items-baseline gap-1.5 font-mono">
+              <strong className="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">{globalCounts.totalPlannedTrucks}</strong>
+              <span className="text-base lg:text-lg font-bold text-slate-600">대</span>
             </div>
-            <span className="text-xs font-bold text-slate-500 mt-1 block">
+            <span className="text-xs lg:text-sm font-bold text-slate-500 mt-1.5 block">
               확보 {Math.max(0, globalCounts.totalPlannedTrucks - globalCounts.totalShortageTrucks)}대 ·{" "}
               <span className={globalCounts.totalShortageTrucks > 0 ? "text-rose-500" : "text-emerald-600"}>
                 미배차 {globalCounts.totalShortageTrucks}대
               </span>
             </span>
           </div>
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
-            <Truck className="w-6 h-6 sm:w-7 sm:h-7 text-blue-500" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+            <Truck className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-blue-500" />
           </div>
         </div>
 
         {/* 2) 실시간 운행 중 */}
-        <div className="rounded-2xl bg-white border border-cyan-500/35 px-4 sm:px-5 py-4 flex items-center justify-between gap-2 shadow-sm">
+        <div className="rounded-2xl bg-white border border-cyan-500/35 px-4 sm:px-5 py-4 lg:px-6 lg:py-5 flex items-center justify-between gap-2 shadow-sm">
           <div className="min-w-0">
-            <span className="text-sm font-extrabold text-slate-500 block truncate">실시간 운행 덤프트럭</span>
-            <div className="mt-1.5 flex items-baseline gap-1.5 font-mono">
-              <strong className="text-4xl font-black text-cyan-700 tracking-tight">{globalCounts.totalActiveMovingTrucks}</strong>
-              <span className="text-base font-bold text-cyan-700/80">대</span>
+            <span className="text-sm lg:text-base font-extrabold text-slate-500 block truncate">실시간 운행 덤프트럭</span>
+            <div className="mt-1.5 lg:mt-2 flex items-baseline gap-1.5 font-mono">
+              <strong className="text-4xl lg:text-5xl font-black text-cyan-700 tracking-tight">{globalCounts.totalActiveMovingTrucks}</strong>
+              <span className="text-base lg:text-lg font-bold text-cyan-700/80">대</span>
             </div>
-            <span className="text-xs font-bold text-cyan-600 mt-1 block">
+            <span className="text-xs lg:text-sm font-bold text-cyan-600 mt-1.5 block">
               가동률{" "}
               {Math.round(
                 (globalCounts.totalActiveMovingTrucks / Math.max(1, globalCounts.totalPlannedTrucks)) * 100
@@ -985,61 +1149,61 @@ export default function SiteOverviewDashboard({
               % · 연결 하차지 {globalCounts.connectedDropoffCount}개소
             </span>
           </div>
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center shrink-0">
-            <Activity className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-600" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center shrink-0">
+            <Activity className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-cyan-600" />
           </div>
         </div>
 
         {/* 3) 금일 반출 완료 */}
-        <div className="rounded-2xl bg-white border border-emerald-500/35 px-4 sm:px-5 py-4 flex items-center justify-between gap-2 shadow-sm">
+        <div className="rounded-2xl bg-white border border-emerald-500/35 px-4 sm:px-5 py-4 lg:px-6 lg:py-5 flex items-center justify-between gap-2 shadow-sm">
           <div className="min-w-0">
-            <span className="text-sm font-extrabold text-slate-500 block truncate">금일 반출 완료</span>
-            <div className="mt-1.5 flex items-baseline gap-1.5 font-mono">
-              <strong className="text-4xl font-black text-emerald-600 tracking-tight">{globalCounts.totalCompletedTrucks}</strong>
-              <span className="text-base font-bold text-emerald-700/80">대</span>
+            <span className="text-sm lg:text-base font-extrabold text-slate-500 block truncate">금일 반출 완료</span>
+            <div className="mt-1.5 lg:mt-2 flex items-baseline gap-1.5 font-mono">
+              <strong className="text-4xl lg:text-5xl font-black text-emerald-600 tracking-tight">{globalCounts.totalCompletedTrucks}</strong>
+              <span className="text-base lg:text-lg font-bold text-emerald-700/80">대</span>
             </div>
-            <span className="text-xs font-bold text-emerald-600 mt-1 block">
+            <span className="text-xs lg:text-sm font-bold text-emerald-600 mt-1.5 block">
               누적 {(globalCounts.totalCompletedTrucks * 15).toLocaleString()}㎥ · 달성률{" "}
               {Math.round((globalCounts.totalCompletedTrucks / Math.max(1, globalCounts.totalPlannedTrucks)) * 100)}%
             </span>
           </div>
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" />
+          <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-emerald-600" />
           </div>
         </div>
 
         {/* 4) 실시간 이상 감지 */}
         <div
-          className={`rounded-2xl px-4 sm:px-5 py-4 flex items-center justify-between gap-2 shadow-sm border transition-colors duration-500 ${
+          className={`rounded-2xl px-4 sm:px-5 py-4 lg:px-6 lg:py-5 flex items-center justify-between gap-2 shadow-sm border transition-colors duration-500 ${
             globalCounts.totalAnomalyTrucks > 0
               ? "bg-rose-50 border-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.18)]"
               : "bg-white border-slate-200"
           }`}
         >
           <div className="min-w-0">
-            <span className="text-sm font-extrabold text-slate-600 block truncate">실시간 이상 감지</span>
-            <div className="mt-1.5 flex items-baseline gap-1.5 font-mono">
+            <span className="text-sm lg:text-base font-extrabold text-slate-600 block truncate">실시간 이상 감지</span>
+            <div className="mt-1.5 lg:mt-2 flex items-baseline gap-1.5 font-mono">
               <strong
-                className={`text-4xl font-black tracking-tight ${
+                className={`text-4xl lg:text-5xl font-black tracking-tight ${
                   globalCounts.totalAnomalyTrucks > 0 ? "text-rose-600 animate-pulse" : "text-slate-500"
                 }`}
               >
                 {globalCounts.totalAnomalyTrucks}
               </strong>
-              <span className="text-base font-bold text-slate-600">건</span>
+              <span className="text-base lg:text-lg font-bold text-slate-600">건</span>
             </div>
-            <span className="text-xs font-bold text-amber-700 mt-1 block">
+            <span className="text-xs lg:text-sm font-bold text-amber-700 mt-1.5 block">
               회차 {globalCounts.totalDiverts}건 · 검수지연 {globalCounts.totalDelays}건
             </span>
           </div>
           <div
-            className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0 border ${
+            className={`w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-2xl flex items-center justify-center shrink-0 border ${
               globalCounts.totalAnomalyTrucks > 0
                 ? "bg-rose-100 border-rose-300 text-rose-600 animate-pulse"
                 : "bg-slate-100 border-slate-200 text-slate-500"
             }`}
           >
-            <AlertTriangle className="w-6 h-6 sm:w-7 sm:h-7" />
+            <AlertTriangle className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8" />
           </div>
         </div>
       </div>
@@ -1163,14 +1327,105 @@ export default function SiteOverviewDashboard({
       </div>
 
       {/* ═══════════════════════════════════════════════════════════════════════════
-          2. 메인 9종 그래프 쇼케이스 그리드 (3열 × 3행 스크롤 지원 — 1카드 1그래프 유형)
+          2. 메인 한 화면 그리드 (그래프 전용 2×2 또는 지도+그래프 관제형)
          ═══════════════════════════════════════════════════════════════════════════ */}
-      <div className="flex-1 grid grid-cols-12 auto-rows-[275px] gap-2.5 p-2.5 overflow-y-auto min-h-0">
+      <div className="flex-1 grid grid-cols-12 auto-rows-[300px] lg:auto-rows-fr lg:grid-rows-2 gap-3.5 p-3.5 overflow-y-auto lg:overflow-hidden min-h-0">
+        {/* 지도 + 그래프 (관제형) 모드: 좌측 대형 실시간 현장·하차지·기사 관제 지도 (7칸 × 2행) */}
+        {layoutMode === "MAP_AND_CHARTS" && (() => {
+          const focusedSite =
+            (activeSelectedSiteName !== "ALL"
+              ? sitesTelemetry.find((s) => s.name === activeSelectedSiteName)
+              : sitesTelemetry[0]) || sitesTelemetry[0];
+          const rawSite = (registeredSiteList || []).find(
+            (s: any) => (s.name || s.site_name) === focusedSite?.name
+          );
+          const baseLat = Number(rawSite?.latitude || rawSite?.lat || 37.5012);
+          const baseLng = Number(rawSite?.longitude || rawSite?.lng || 127.0016);
+
+          const realDropoffs = (registeredDropoffList || [])
+            .filter((d: any) => d && (d.latitude || d.lat) && (d.longitude || d.lng))
+            .map((d: any, idx: number) => ({
+              id: d.id ?? `do-${idx}`,
+              name: d.name || d.dropoff_name || `하차지 #${d.id ?? idx + 1}`,
+              address: d.address || "",
+              lat: Number(d.latitude || d.lat),
+              lng: Number(d.longitude || d.lng),
+            }));
+
+          const mapDropoffs =
+            realDropoffs.length > 0
+              ? realDropoffs
+              : emergencySimMode
+              ? [
+                  { id: "sim-d1", name: "구리 벌크 매립지", lat: baseLat + 0.024, lng: baseLng + 0.038 },
+                  { id: "sim-d2", name: "서울 오류 하차지", lat: baseLat - 0.018, lng: baseLng + 0.031 },
+                  { id: "sim-d3", name: "포천 사토 매립지", lat: baseLat + 0.011, lng: baseLng - 0.034 },
+                ]
+              : [];
+
+          const realDrivers = (focusedSite ? [focusedSite] : sitesTelemetry)
+            .flatMap((s) =>
+              (s.events || [])
+                .filter((ev: any) => typeof ev.lat === "number" && typeof ev.lng === "number")
+                .map((ev: any, idx: number) => ({
+                  id: `${s.id}-${ev.id || idx}`,
+                  name: ev.driverName || `기사 ${idx + 1}`,
+                  carNumber: ev.truckNo || "",
+                  status: (ev.severity === "CRITICAL" ? "CRITICAL" : ev.severity === "WARNING" ? "WARNING" : "NORMAL") as "NORMAL" | "WARNING" | "CRITICAL",
+                  statusLabel: ev.categoryLabel || "정상 운행",
+                  progressPct: 0,
+                  dropoffName: ev.dropoffName || "",
+                  lat: ev.lat,
+                  lng: ev.lng,
+                }))
+            );
+
+          const liveDrivers =
+            realDrivers.length > 0
+              ? realDrivers
+              : emergencySimMode && mapDropoffs.length > 0
+              ? [
+                  { name: "이길우", carNumber: "245나3835", status: "NORMAL" as const, statusLabel: "정상 운행", targetIdx: 0, phase: 0.2 },
+                  { name: "김철수", carNumber: "81가4920", status: "NORMAL" as const, statusLabel: "정상 운행", targetIdx: 1, phase: 0.55 },
+                  { name: "박영호", carNumber: "92다1104", status: "WARNING" as const, statusLabel: "검수 지연", targetIdx: 2, phase: 0.72 },
+                  { name: "최민수", carNumber: "77라2019", status: "CRITICAL" as const, statusLabel: "이상 감지", targetIdx: 0, phase: 0.45 },
+                ].map((sim, idx) => {
+                  const target = mapDropoffs[sim.targetIdx % mapDropoffs.length];
+                  const t = sim.status === "CRITICAL" ? sim.phase : ((sim.phase + (tick % 20) * 0.03) % 0.84) + 0.08;
+                  const curveOffset = Math.sin(t * Math.PI) * (idx % 2 === 0 ? 0.005 : -0.005);
+                  return {
+                    id: `sim-drv-${idx}`,
+                    name: sim.name,
+                    carNumber: sim.carNumber,
+                    status: sim.status,
+                    statusLabel: sim.statusLabel,
+                    progressPct: Math.round(t * 100),
+                    dropoffName: target.name,
+                    lat: baseLat + (target.lat - baseLat) * t + curveOffset,
+                    lng: baseLng + (target.lng - baseLng) * t - curveOffset * 0.7,
+                  };
+                })
+              : [];
+
+          return (
+            <div style={{ order: -1 }} className="col-span-12 lg:col-span-7 lg:row-span-2 min-h-[340px] lg:min-h-0">
+              <SiteLiveControlMap
+                siteName={focusedSite?.name || "대표 현장"}
+                siteAddress={rawSite?.address || ""}
+                siteLat={baseLat}
+                siteLng={baseLng}
+                dropoffs={mapDropoffs}
+                drivers={liveDrivers}
+                tick={tick}
+              />
+            </div>
+          );
+        })()}
         {/* ─────────────────────────────────────────────────────────────────────────
             [1번 카드 — 누적 막대 그래프 (Stacked Bar)]
             목표 대수(100%) 대비 완료 · 운행중 · 회차/지연 · 미배차를 하나의 막대기로 표현
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("stacked_bar") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("stacked_bar") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <BarChart3 className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -1257,7 +1512,7 @@ export default function SiteOverviewDashboard({
             [2번 카드 — 시간대별 전체 토사 반출량 세로 막대 그래프 (Hourly Bar)]
             하차지/토사 구분 없이 전체 기준 시간당 토사 반출량(㎥) 흐름
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("hourly_bar") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("hourly_bar") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <BarChart3 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -1346,7 +1601,7 @@ export default function SiteOverviewDashboard({
             [3번 카드 — 도넛(원형) 차트 (Donut Chart)]
             토사 종류별 반출 비중 + 중앙 달성률(%) 표시
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("soil_donut") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("soil_donut") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <PieChart className="w-4 h-4 text-violet-400 shrink-0" />
@@ -1429,7 +1684,7 @@ export default function SiteOverviewDashboard({
             [4번 카드 — 반원형 계기판 게이지 (Gauge)]
             현장 전체 반출 달성률 & 배차 확보율 속도계 스타일 게이지
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("gauges") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("gauges") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <Gauge className="w-4 h-4 text-amber-400 shrink-0" />
@@ -1493,7 +1748,7 @@ export default function SiteOverviewDashboard({
             [5번 카드 — 시간대별 토사 종류별 반출량 멀티 선형 그래프 (Multi-Line Chart)]
             08시 ~ 17시 시간당 양질토사 · 풍화암 · 암버럭 반출량(㎥) 선형 추이
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("multi_line") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("multi_line") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <TrendingUp className="w-4 h-4 text-sky-400 shrink-0" />
@@ -1597,7 +1852,7 @@ export default function SiteOverviewDashboard({
             [6번 카드 — 실시간 이상 감지 분포도 (Scatter Plot)]
             기사별 이동률(X축) 대비 미이동 시간(Y축) 이상 감지 분포도
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden relative min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("scatter_radar") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("scatter_radar") ? "flex" : "hidden"} flex-col justify-between overflow-hidden relative min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <Sparkles className="w-4 h-4 text-rose-400 shrink-0" />
@@ -1730,7 +1985,7 @@ export default function SiteOverviewDashboard({
             [7번 카드 — 가로 막대 그래프 (Horizontal Bar)]
             연결된 하차지별 금일 반출 토사량(루베 ㎥) 및 진행 현황
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("dropoff_hbar") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("dropoff_hbar") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <BarChart3 className="w-4 h-4 text-teal-400 shrink-0" />
@@ -1775,7 +2030,7 @@ export default function SiteOverviewDashboard({
             [8번 카드 — 시간대 × 하차지 혼잡도 히트맵 (Heatmap Matrix)]
             어느 시간대에 어느 하차지로 차량이 집중되는지 색상 농도로 표현
            ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
+        <div style={{ order: activeVisibleCharts.indexOf("congestion_heatmap") }} className={`col-span-12 ${layoutMode === "MAP_AND_CHARTS" ? "lg:col-span-5" : "lg:col-span-6"} row-span-1 rounded-2xl bg-white shadow-xs border border-slate-200 p-4 ${activeVisibleCharts.includes("congestion_heatmap") ? "flex" : "hidden"} flex-col justify-between overflow-hidden min-h-0`}>
           <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
             <div className="flex items-center gap-1.5 min-w-0">
               <Activity className="w-4 h-4 text-orange-400 shrink-0" />
@@ -1833,99 +2088,218 @@ export default function SiteOverviewDashboard({
           </div>
         </div>
 
-        {/* ─────────────────────────────────────────────────────────────────────────
-            [9번 카드 — 5각형 종합 운영 레이더(거미줄) 차트 (Radar Chart)]
-            배차속도 · 반입성공률 · 차량회전율 · 검수신속도 · 계획달성률 종합 평가
-           ───────────────────────────────────────────────────────────────────────── */}
-        <div className="col-span-12 lg:col-span-4 row-span-1 rounded-xl bg-white shadow-xs border border-slate-200 p-3 flex flex-col justify-between overflow-hidden min-h-0">
-          <div className="flex items-center justify-between gap-2 shrink-0 whitespace-nowrap">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Radar className="w-4 h-4 text-fuchsia-400 shrink-0" />
-              <span className="text-xs font-black text-slate-900 truncate">현장 운영 5대 종합 지표</span>
+      </div>
+
+      {/* ═══════════════════════════════════════════════════════════════════════════
+          3-0. 그래프 표시 설정 모달 (한 화면 2×2 최대 4개 선택 + 미니 미리보기 + 순서 변경)
+         ═══════════════════════════════════════════════════════════════════════════ */}
+      {isWidgetSettingsOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+            onClick={() => setIsWidgetSettingsOpen(false)}
+          />
+          <div className="relative z-10 w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden animate-fadeIn flex flex-col max-h-[88vh]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-cyan-600" />
+                <h3 className="text-sm font-black text-slate-900">대시보드 화면 배치 설정</h3>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                  activeVisibleCharts.length === maxAllowedCharts
+                    ? "bg-cyan-100 text-cyan-800"
+                    : "bg-amber-100 text-amber-800"
+                }`}>
+                  {activeVisibleCharts.length} / {maxAllowedCharts}개 선택
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsWidgetSettingsOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <span className="px-1.5 py-0.5 rounded bg-fuchsia-50 text-fuchsia-700 border border-fuchsia-500/40 text-[9.5px] font-bold shrink-0">
-              레이더 차트
-            </span>
-          </div>
 
-          <div className="relative flex-1 mt-1.5 rounded-lg bg-slate-50/80 border border-slate-200 p-2 flex items-center justify-center overflow-hidden min-h-0">
-            {(() => {
-              const cx = 100;
-              const cy = 92;
-              const maxR = 64;
-              const metrics = [
-                { label: "배차속도", score: 0.88 },
-                { label: "반입성공", score: 0.92 },
-                { label: "회전율", score: 0.78 },
-                { label: "검수신속", score: 0.72 },
-                { label: "달성률", score: Math.max(0.4, globalCounts.totalCompletedTrucks / Math.max(1, globalCounts.totalPlannedTrucks)) },
-              ];
-              const getPoint = (idx: number, ratio: number) => {
-                const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / 5;
-                return {
-                  x: cx + Math.cos(angle) * maxR * ratio,
-                  y: cy + Math.sin(angle) * maxR * ratio,
-                };
-              };
-              const dataPoly = metrics
-                .map((m, i) => {
-                  const pt = getPoint(i, m.score);
-                  return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
-                })
-                .join(" ");
+            <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+              {/* 0) 화면 배치 방식 선택 (그래프 전용 vs 지도 + 그래프) */}
+              <div className="space-y-2">
+                <span className="text-xs font-black text-slate-800 block">화면 배치 방식</span>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => handleChangeLayoutMode("CHARTS_ONLY")}
+                    className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
+                      layoutMode === "CHARTS_ONLY"
+                        ? "bg-cyan-50 border-cyan-500 ring-1 ring-cyan-400 text-slate-900"
+                        : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="p-2 rounded-lg bg-cyan-100/80 text-cyan-700 shrink-0">
+                      <BarChart3 className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black">그래프 전용 (2×2)</div>
+                      <div className="text-[10px] font-semibold text-slate-500">한 화면에 그래프 최대 4개</div>
+                    </div>
+                  </button>
 
-              return (
-                <svg className="h-full max-h-[210px] w-auto" viewBox="0 0 200 185">
-                  {[0.33, 0.66, 1].map((ring) => (
-                    <polygon
-                      key={ring}
-                      fill="none"
-                      stroke="#e2e8f0"
-                      strokeWidth="1"
-                      points={metrics
-                        .map((_, i) => {
-                          const pt = getPoint(i, ring);
-                          return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
-                        })
-                        .join(" ")}
-                    />
-                  ))}
-                  {metrics.map((_, i) => {
-                    const pt = getPoint(i, 1);
-                    return <line key={`axis-${i}`} x1={cx} y1={cy} x2={pt.x} y2={pt.y} stroke="#e2e8f0" strokeWidth="1" />;
-                  })}
-                  <polygon
-                    points={dataPoly}
-                    fill="rgba(217, 70, 239, 0.25)"
-                    stroke="#e879f9"
-                    strokeWidth="2.2"
-                  />
-                  {metrics.map((m, i) => {
-                    const pt = getPoint(i, m.score);
-                    const lbl = getPoint(i, 1.24);
-                    return (
-                      <g key={m.label}>
-                        <circle cx={pt.x} cy={pt.y} r="3.5" fill="#f0abfc" stroke="#ffffff" strokeWidth="1" />
-                        <text
-                          x={lbl.x}
-                          y={lbl.y}
-                          textAnchor="middle"
-                          dominantBaseline="middle"
-                          fill="#334155"
-                          fontSize="9.5"
-                          fontWeight="800"
+                  <button
+                    type="button"
+                    onClick={() => handleChangeLayoutMode("MAP_AND_CHARTS")}
+                    className={`p-3 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
+                      layoutMode === "MAP_AND_CHARTS"
+                        ? "bg-emerald-50 border-emerald-500 ring-1 ring-emerald-400 text-slate-900"
+                        : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <div className="p-2 rounded-lg bg-emerald-100/80 text-emerald-700 shrink-0">
+                      <MapIcon className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black">지도 + 그래프 (관제형)</div>
+                      <div className="text-[10px] font-semibold text-slate-500">좌측 대형 지도 + 우측 그래프 2개</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              {/* 1) 현재 배치 순서 (슬롯 + 위/아래 순서 이동) */}
+              <div className="space-y-2 pt-2 border-t border-slate-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-slate-800">
+                    현재 화면 배치 순서 (최대 {maxAllowedCharts}개)
+                  </span>
+                  <span className="text-[11px] font-semibold text-slate-400">↑ / ↓ 버튼으로 위치 변경</span>
+                </div>
+                {activeVisibleCharts.length === 0 ? (
+                  <div className="p-4 rounded-xl border border-dashed border-slate-300 text-center text-xs text-slate-400 font-bold">
+                    아래 목록에서 표시할 그래프를 최대 {maxAllowedCharts}개까지 선택해 주세요.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {activeVisibleCharts.map((id, idx) => {
+                      const widget = CHART_WIDGETS.find((w) => w.id === id);
+                      if (!widget) return null;
+                      return (
+                        <div
+                          key={id}
+                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cyan-50/80 border border-cyan-300"
                         >
-                          {m.label}
-                        </text>
-                      </g>
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="px-1.5 py-0.5 rounded-md bg-cyan-600 text-white text-[10px] font-black whitespace-nowrap shrink-0">
+                              {activeSlotLabels[idx] || `${idx + 1}번`}
+                            </span>
+                            <span className="text-xs font-extrabold text-slate-900 truncate">
+                              {widget.label}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => handleMoveChartWidget(id, -1)}
+                              className="p-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30"
+                              title="앞으로 이동"
+                            >
+                              <ArrowUp className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === activeVisibleCharts.length - 1}
+                              onClick={() => handleMoveChartWidget(id, 1)}
+                              className="p-1 rounded-md bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30"
+                              title="뒤로 이동"
+                            >
+                              <ArrowDown className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleChartWidget(id)}
+                              className="p-1 rounded-md bg-white border border-rose-200 text-rose-500 hover:bg-rose-50"
+                              title="제외"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* 2) 전체 8종 그래프 모양 미리보기 선택 */}
+              <div className="space-y-2 pt-2 border-t border-slate-200">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black text-slate-800">전체 그래프 선택 (최대 {maxAllowedCharts}개)</span>
+                  {activeVisibleCharts.length >= maxAllowedCharts && (
+                    <span className="text-[11px] font-bold text-amber-600">
+                      다른 그래프를 넣으려면 기존 항목을 먼저 해제하세요
+                    </span>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {CHART_WIDGETS.map((widget) => {
+                    const slotIdx = activeVisibleCharts.indexOf(widget.id);
+                    const isOn = slotIdx !== -1;
+                    const isMaxed = !isOn && activeVisibleCharts.length >= maxAllowedCharts;
+                    return (
+                      <button
+                        key={widget.id}
+                        type="button"
+                        disabled={isMaxed}
+                        onClick={() => handleToggleChartWidget(widget.id)}
+                        className={`flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                          isOn
+                            ? "bg-cyan-50/70 border-cyan-400 ring-1 ring-cyan-300"
+                            : isMaxed
+                            ? "bg-slate-50 border-slate-200 opacity-45 cursor-not-allowed"
+                            : "bg-white border-slate-200 hover:border-cyan-300 hover:bg-slate-50"
+                        }`}
+                      >
+                        <div className="rounded-lg bg-slate-50 border border-slate-200 p-1 shrink-0">
+                          {renderChartThumbnail(widget.id)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-black text-slate-900 truncate">{widget.label}</span>
+                          </div>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[10px] font-bold text-slate-500">{widget.typeLabel}</span>
+                            {isOn && (
+                              <span className="px-1.5 py-0.2 rounded bg-cyan-600 text-white text-[9.5px] font-black">
+                                {activeSlotLabels[slotIdx]}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </button>
                     );
                   })}
-                </svg>
-              );
-            })()}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleResetChartWidgets}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors"
+              >
+                기본 {maxAllowedCharts}개 복원
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsWidgetSettingsOpen(false)}
+                className="px-4 py-1.5 rounded-lg text-xs font-black bg-slate-900 hover:bg-slate-800 text-white transition-colors"
+              >
+                적용 완료
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* ═══════════════════════════════════════════════════════════════════════════
           3-A. 4번째 그래프(기사 움직임 이상 감지 점) 클릭 시 열리는 [기사 실시간 상태 상세 팝업]
