@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 interface DriverDispatchViewProps {
-  mode?: "home" | "jobs";
+  mode?: "home" | "jobs" | "status";
   setActivePath: (path: string) => void;
 }
 
@@ -69,7 +69,7 @@ function formatWorkDate(raw?: string | null): string {
 export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispatchViewProps) {
   // Flutter DriverHomeScreen의 상단 2개 탭 ("공고 검색" | "배차 현황") 동일 구현
   const [activeTab, setActiveTab] = useState<"search" | "status">(
-    mode === "jobs" ? "search" : "search"
+    mode === "status" ? "status" : "search"
   );
   const [activeTickets, setActiveTickets] = useState<any[]>([]);
   const [openJobs, setOpenJobs] = useState<any[]>([]);
@@ -93,7 +93,8 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   const native = isNativeApp();
 
   useEffect(() => {
-    if (mode === "jobs") setActiveTab("search");
+    if (mode === "status") setActiveTab("status");
+    else setActiveTab("search");
   }, [mode]);
 
   useEffect(() => {
@@ -386,49 +387,28 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   const primaryCar = myCars[0];
 
   return (
-    <div className="space-y-4 animate-fadeIn">
-      {/* Flutter AppBar.bottom TabBar 스타일 상단 2탭 ("공고 검색" | "배차 현황") */}
-      <div className="sticky top-0 z-20 -mx-5 sm:-mx-6 md:mx-0 px-4 md:px-0 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 flex items-center justify-between">
-        <div className="grid grid-cols-2 flex-1">
-          <button
-            type="button"
-            onClick={() => setActiveTab("search")}
-            className={`py-3 text-[13px] font-bold border-b-2 transition-colors ${
-              activeTab === "search"
-                ? "border-[#465FFF] text-[#465FFF] dark:text-brand-400"
-                : "border-transparent text-[#475467] dark:text-gray-400"
-            }`}
-          >
-            공고 검색 ({filteredJobs.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("status")}
-            className={`py-3 text-[13px] font-bold border-b-2 transition-colors flex items-center justify-center gap-1.5 ${
-              activeTab === "status"
-                ? "border-[#465FFF] text-[#465FFF] dark:text-brand-400"
-                : "border-transparent text-[#475467] dark:text-gray-400"
-            }`}
-          >
-            배차 현황
-            {activeTickets.length > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#465FFF] text-white">
-                {activeTickets.length}
-              </span>
-            )}
-          </button>
+    <div className="space-y-4 pt-4 md:pt-0 animate-fadeIn">
+      {/* 상단 타이틀 + 새로고침 (하단 탭에서 배차조회/배차현황 분리) */}
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h2 className="text-[18px] md:text-xl font-bold text-[#101828] dark:text-white">
+            {activeTab === "status" ? "배차 현황" : "배차 조회"}
+          </h2>
+          <p className="text-[12px] text-[#475467] dark:text-gray-400 mt-0.5">
+            {activeTab === "status"
+              ? "현재 진행 중인 배차와 운행 상태를 확인합니다."
+              : "전국 현장 배차 공고를 검색하고 배차를 수락합니다."}
+          </p>
         </div>
-        <div className="flex items-center gap-1 pl-2">
-          <button
-            type="button"
-            onClick={fetchData}
-            disabled={isLoading}
-            className="p-2 rounded-lg text-[#475467] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5"
-            title="새로고침"
-          >
-            <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={fetchData}
+          disabled={isLoading}
+          className="p-2.5 rounded-[10px] bg-white dark:bg-gray-900 border border-[#E4E7EC] dark:border-gray-800 text-[#475467] active:scale-95"
+          aria-label="새로고침"
+        >
+          <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
+        </button>
       </div>
 
       {/* Feedback Popup (상단 영역 밀림 방지) */}
@@ -701,14 +681,12 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
         </div>
       )}
 
-      {/* ==================== 탭 2: 배차 현황 (모바일 1열 / PC 좌우 7:5 분할) ==================== */}
+      {/* ==================== 탭 2: 배차 현황 (내차량·정산 제외, 순수 배차 현황만 표시) ==================== */}
       {activeTab === "status" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
-          {/* 📅 내 배차 현황 (PC 좌측 7칸) */}
-          <section className="lg:col-span-7 space-y-2.5">
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-              📅 내 배차 현황 ({activeTickets.length}건)
-            </h3>
+        <section className="space-y-3">
+          <h3 className="text-[14px] font-bold text-[#101828] dark:text-white">
+            📅 내 배차 현황 ({activeTickets.length}건)
+          </h3>
 
             {activeTickets.length === 0 ? (
               <div className="h-28 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 flex flex-col items-center justify-center text-xs text-slate-500 gap-2">
@@ -722,7 +700,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
                 </button>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 {activeTickets.map((ticket) => {
                   const jobPost = ticket.job_post || ticket;
                   const siteName = jobPost.site_name || "현장명 없음";
@@ -786,62 +764,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
                 })}
               </div>
             )}
-          </section>
-
-          {/* 우측 5칸: 내 차량 요약 + 오늘 실적 요약 */}
-          <div className="lg:col-span-5 space-y-4">
-          {/* 내 차량 정보 요약 바 */}
-          <div
-            onClick={() => setActivePath("/driver/vehicle")}
-            className="dr-card flex items-center justify-between cursor-pointer active:scale-[0.99]"
-          >
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-[10px] bg-[#465FFF]/10 text-[#465FFF]">
-                <Truck className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-[11px] font-bold text-[#98A2B3]">내 배정 차량</div>
-                <div className="text-[14px] font-bold text-[#101828] dark:text-white">
-                  {primaryCar
-                    ? `${primaryCar.car_number || primaryCar.vehicle_number} (${primaryCar.tonnage_type || primaryCar.tonnage || "25톤"})`
-                    : "등록된 차량 확인하기"}
-                </div>
-              </div>
-            </div>
-            <span className="text-xs font-bold text-[#465FFF]">관리 →</span>
-          </div>
-
-          {/* 📊 오늘의 정산 및 실적 요약 (Flutter _buildEarningsDashboard 동일) */}
-          <section className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <h3 className="text-[14px] font-bold text-[#101828] dark:text-white">
-                📊 오늘의 정산 및 실적 요약
-              </h3>
-              <button
-                type="button"
-                onClick={() => setActivePath("/driver/history")}
-                className="text-xs font-bold text-[#465FFF] hover:underline"
-              >
-                전체 이력 →
-              </button>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="dr-card">
-                <div className="text-[11px] font-bold text-[#98A2B3]">금일 완료 운행</div>
-                <div className="text-[20px] font-black text-[#101828] dark:text-white mt-1">
-                  {todaySummary.count} 건
-                </div>
-              </div>
-              <div className="dr-card">
-                <div className="text-[11px] font-bold text-[#98A2B3]">금일 예상 운임</div>
-                <div className="text-[20px] font-black text-[#465FFF] mt-1 truncate">
-                  ₩{todaySummary.fare.toLocaleString()}
-                </div>
-              </div>
-            </div>
-          </section>
-          </div>
-        </div>
+        </section>
       )}
 
       {/* ==================== 관심지역 즐겨찾기 추가 모달 (Flutter _showAddFavoriteDialog 동일) ==================== */}

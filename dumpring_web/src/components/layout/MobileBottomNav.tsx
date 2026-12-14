@@ -25,7 +25,8 @@ interface BottomTab {
 const tabsByRole: Partial<Record<UserRole, BottomTab[]>> = {
   driver: [
     { label: "운행홈", path: "/driver", icon: Truck },
-    { label: "배차", path: "/driver/jobs", icon: MapPin },
+    { label: "배차조회", path: "/driver/jobs", icon: MapPin },
+    { label: "배차현황", path: "/driver/status", icon: Calendar },
     { label: "운행이력", path: "/driver/history", icon: History },
   ],
   owner: [

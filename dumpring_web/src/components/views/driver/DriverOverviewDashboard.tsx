@@ -40,7 +40,6 @@ function getToken(): string | null {
 export function DriverOverviewDashboard({ setActivePath }: DriverOverviewDashboardProps) {
   const [activeTickets, setActiveTickets] = useState<any[]>([]);
   const [openJobCount, setOpenJobCount] = useState(0);
-  const [assignedCar, setAssignedCar] = useState<any | null>(null);
   const [recentHistory, setRecentHistory] = useState<any[]>([]);
   const [todayCount, setTodayCount] = useState(0);
   const [todayFare, setTodayFare] = useState(0);
@@ -58,14 +57,11 @@ export function DriverOverviewDashboard({ setActivePath }: DriverOverviewDashboa
     setIsLoading(true);
     try {
       const baseUrl = getApiBaseUrl();
-      const [ticketsRes, jobsRes, carsRes, histRes] = await Promise.all([
+      const [ticketsRes, jobsRes, histRes] = await Promise.all([
         fetch(`${baseUrl}/api/dispatch/active-tickets`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
         fetch(`${baseUrl}/api/dispatch/open-jobs?limit=50&offset=0`, {
-          headers: { Authorization: `Bearer ${token}` },
-        }),
-        fetch(`${baseUrl}/api/fleet/my-cars`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
         fetch(`${baseUrl}/api/dispatch/tickets/history?limit=50&offset=0`, {
@@ -81,11 +77,6 @@ export function DriverOverviewDashboard({ setActivePath }: DriverOverviewDashboa
         const jData = await jobsRes.json();
         const list = Array.isArray(jData) ? jData : jData?.jobs || [];
         setOpenJobCount(list.length);
-      }
-      if (carsRes.ok) {
-        const cData = await carsRes.json();
-        const list = Array.isArray(cData) ? cData : cData?.cars || [];
-        setAssignedCar(list[0] || null);
       }
       if (histRes.ok) {
         const hData = await histRes.json();
@@ -294,29 +285,8 @@ export function DriverOverviewDashboard({ setActivePath }: DriverOverviewDashboa
           )}
         </section>
 
-        {/* 우측 5칸: 할당 차량 1대 + 최근 운행 이력 */}
+        {/* 우측 5칸: 최근 운행 이력 */}
         <div className="lg:col-span-5 space-y-4">
-          {/* 내 할당 차량 (1대) */}
-          <div
-            onClick={() => setActivePath("/driver/vehicle")}
-            className="dr-card flex items-center justify-between cursor-pointer hover:border-[#465FFF] transition-colors"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="p-2.5 rounded-[10px] bg-[#465FFF]/10 text-[#465FFF] shrink-0">
-                <Truck className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="text-[11px] font-bold text-[#98A2B3]">내 할당 차량</div>
-                <div className="text-[14px] font-bold text-[#101828] dark:text-white truncate">
-                  {assignedCar
-                    ? `${assignedCar.car_number || assignedCar.vehicle_number} (${assignedCar.tonnage_type || `${assignedCar.tonnage || 25}톤`})`
-                    : "배정된 차량 정보 확인"}
-                </div>
-              </div>
-            </div>
-            <span className="text-[12px] font-bold text-[#465FFF] shrink-0">상세 →</span>
-          </div>
-
           {/* 최근 운행 이력 (최대 3건) */}
           <section className="space-y-2.5">
             <div className="flex items-center justify-between">

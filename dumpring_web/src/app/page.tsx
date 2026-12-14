@@ -1927,6 +1927,8 @@ export default function Home() {
       {user.role === "driver" && (
         activePath === "/driver/jobs" ? (
           <DriverDispatchView mode="jobs" setActivePath={setActivePath} />
+        ) : activePath === "/driver/status" ? (
+          <DriverDispatchView mode="status" setActivePath={setActivePath} />
         ) : activePath === "/driver/history" ? (
           <DriverHistoryView />
         ) : activePath === "/driver/vehicle" ? (
