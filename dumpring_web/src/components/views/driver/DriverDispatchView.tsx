@@ -434,11 +434,11 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
       {/* Feedback Popup (상단 영역 밀림 방지) */}
       <FeedbackPopup feedback={feedback} onClose={() => setFeedback(null)} />
 
-      {/* ==================== 탭 1: 공고 검색 ==================== */}
+      {/* ==================== 탭 1: 공고 검색 (모바일 1열 / PC 좌측 검색·우측 2열 그리드) ==================== */}
       {activeTab === "search" && (
-        <div className="space-y-4">
-          {/* 📍 전국 현장 공고 검색 패널 (Flutter _buildLocationFilterPanel & _buildFavoritesManager 1:1 동일) */}
-          <div className="dr-card space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+          {/* 📍 전국 현장 공고 검색 패널 (PC 좌측 고정 4칸) */}
+          <div className="lg:col-span-4 lg:sticky lg:top-16 dr-card space-y-3">
             {/* 헤더: 제목 + 관심지역 체크 + 추가 버튼 */}
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-[14px] font-bold text-[#101828] dark:text-white">
@@ -609,13 +609,14 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
             </div>
           </div>
 
-          {/* 실시간 공고 카드 리스트 (Flutter _buildJobCard 디자인 동일) */}
+          {/* 실시간 공고 카드 리스트 (PC 우측 8칸, 2열 그리드) */}
+          <div className="lg:col-span-8">
           {filteredJobs.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-center text-xs text-slate-500">
+            <div className="dr-card p-8 text-center text-xs text-[#475467]">
               {isLoading ? "배차 공고를 불러오는 중입니다..." : "조건에 맞는 모집 중인 공고가 없습니다."}
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {filteredJobs.map((job) => {
                 const rawFare = Number(job.offered_unit_price || job.fare || 0);
                 const fallbackFare = (() => {
@@ -696,14 +697,15 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
               })}
             </div>
           )}
+          </div>
         </div>
       )}
 
-      {/* ==================== 탭 2: 배차 현황 ==================== */}
+      {/* ==================== 탭 2: 배차 현황 (모바일 1열 / PC 좌우 7:5 분할) ==================== */}
       {activeTab === "status" && (
-        <div className="space-y-4">
-          {/* 📅 내 배차 현황 */}
-          <section className="space-y-2.5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+          {/* 📅 내 배차 현황 (PC 좌측 7칸) */}
+          <section className="lg:col-span-7 space-y-2.5">
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
               📅 내 배차 현황 ({activeTickets.length}건)
             </h3>
@@ -786,56 +788,59 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
             )}
           </section>
 
+          {/* 우측 5칸: 내 차량 요약 + 오늘 실적 요약 */}
+          <div className="lg:col-span-5 space-y-4">
           {/* 내 차량 정보 요약 바 */}
           <div
             onClick={() => setActivePath("/driver/vehicle")}
-            className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 flex items-center justify-between cursor-pointer active:scale-[0.99]"
+            className="dr-card flex items-center justify-between cursor-pointer active:scale-[0.99]"
           >
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600">
+              <div className="p-2.5 rounded-[10px] bg-[#465FFF]/10 text-[#465FFF]">
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs font-bold text-slate-400">내 배정 차량</div>
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                <div className="text-[11px] font-bold text-[#98A2B3]">내 배정 차량</div>
+                <div className="text-[14px] font-bold text-[#101828] dark:text-white">
                   {primaryCar
                     ? `${primaryCar.car_number || primaryCar.vehicle_number} (${primaryCar.tonnage_type || primaryCar.tonnage || "25톤"})`
                     : "등록된 차량 확인하기"}
                 </div>
               </div>
             </div>
-            <span className="text-xs font-bold text-brand-600">관리 →</span>
+            <span className="text-xs font-bold text-[#465FFF]">관리 →</span>
           </div>
 
           {/* 📊 오늘의 정산 및 실적 요약 (Flutter _buildEarningsDashboard 동일) */}
           <section className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-[14px] font-bold text-[#101828] dark:text-white">
                 📊 오늘의 정산 및 실적 요약
               </h3>
               <button
                 type="button"
                 onClick={() => setActivePath("/driver/history")}
-                className="text-xs font-bold text-brand-600 hover:underline"
+                className="text-xs font-bold text-[#465FFF] hover:underline"
               >
                 전체 이력 →
               </button>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700">
-                <div className="text-xs font-bold text-slate-400">금일 완료 운행</div>
-                <div className="text-xl font-black text-slate-900 dark:text-white mt-1">
+              <div className="dr-card">
+                <div className="text-[11px] font-bold text-[#98A2B3]">금일 완료 운행</div>
+                <div className="text-[20px] font-black text-[#101828] dark:text-white mt-1">
                   {todaySummary.count} 건
                 </div>
               </div>
-              <div className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700">
-                <div className="text-xs font-bold text-slate-400">금일 예상 운임</div>
-                <div className="text-xl font-black text-brand-600 mt-1 truncate">
+              <div className="dr-card">
+                <div className="text-[11px] font-bold text-[#98A2B3]">금일 예상 운임</div>
+                <div className="text-[20px] font-black text-[#465FFF] mt-1 truncate">
                   ₩{todaySummary.fare.toLocaleString()}
                 </div>
               </div>
             </div>
           </section>
+          </div>
         </div>
       )}
 

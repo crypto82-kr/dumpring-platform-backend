@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { FeedbackPopup } from "@/components/common/FeedbackPopup";
 import {
   Truck,
   Plus,
@@ -815,12 +816,10 @@ export function OwnerTruckManagement({ setActivePath }: OwnerTruckManagementProp
         }
       >
         <div className="p-6 space-y-5">
-          {errorMsg && (
-            <div className="p-3 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs rounded-xl border border-rose-200 dark:border-rose-800 font-bold flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorMsg}</span>
-            </div>
-          )}
+          <FeedbackPopup
+            feedback={errorMsg ? { type: "error", text: errorMsg } : null}
+            onClose={() => setErrorMsg(null)}
+          />
 
           <form id="owner-truck-form" noValidate onSubmit={handleSaveCar} className="space-y-4">
             {/* 차량번호 */}

@@ -90,7 +90,7 @@ export function DriverHistoryView() {
           {isLoading ? "운행 이력을 불러오는 중입니다..." : "아직 완료된 운행 이력이 없습니다."}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
           {history.map((item, idx) => {
             const statusMap: Record<string, { label: string; style: string }> = {
               APPROVED: { label: "반입 승인(완료)", style: "bg-[#12B76A]/10 text-[#12B76A]" },

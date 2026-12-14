@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { FeedbackPopup } from "@/components/common/FeedbackPopup";
 import {
   Users,
   Search,
@@ -293,11 +294,10 @@ export function PlatformAdminUserManagement({ setActivePath }: PlatformAdminUser
 
       {/* 4. Table Section */}
       <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm">
-        {errorMsg && (
-          <div className="p-4 bg-rose-50 dark:bg-rose-950/40 border-b border-rose-200 dark:border-rose-900/50 flex items-center gap-2 text-xs text-rose-600 dark:text-rose-400 font-bold">
-            {errorMsg}
-          </div>
-        )}
+        <FeedbackPopup
+          feedback={errorMsg ? { type: "error", text: errorMsg } : null}
+          onClose={() => setErrorMsg("")}
+        />
 
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
