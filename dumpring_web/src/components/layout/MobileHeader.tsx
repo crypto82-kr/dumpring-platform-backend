@@ -3,10 +3,10 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { getApiBaseUrl } from "@/utils/api";
-import { Menu, RefreshCw, History, Bell, X } from "lucide-react";
+import { Menu, RefreshCw, Bell, X } from "lucide-react";
 
 export default function MobileHeader() {
-  const { user, changeRole, setActivePath } = useAuth();
+  const { user, changeRole } = useAuth();
   const isOwnerAndDriver = Boolean(user?.isOwner && user?.isDriver);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -94,32 +94,22 @@ export default function MobileHeader() {
             )}
 
             {user.role === "driver" ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    fetchNotifications();
-                    setIsNotifOpen(true);
-                  }}
-                  className="relative p-2 rounded-lg text-[#465FFF] hover:bg-[#465FFF]/10 active:scale-95 transition-colors"
-                  aria-label="알림"
-                >
-                  <Bell className="w-5 h-5" />
-                  {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F04438] text-white text-[10px] font-bold flex items-center justify-center">
-                      {unreadCount}
-                    </span>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActivePath("/driver/history")}
-                  className="p-2 -mr-2 rounded-lg text-[#465FFF] hover:bg-[#465FFF]/10 active:scale-95 transition-colors"
-                  aria-label="운행 이력"
-                >
-                  <History className="w-5 h-5" />
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={() => {
+                  fetchNotifications();
+                  setIsNotifOpen(true);
+                }}
+                className="relative p-2 -mr-2 rounded-lg text-[#465FFF] hover:bg-[#465FFF]/10 active:scale-95 transition-colors"
+                aria-label="알림"
+              >
+                <Bell className="w-5 h-5" />
+                {unreadCount > 0 && (
+                  <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#F04438] text-white text-[10px] font-bold flex items-center justify-center">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
             ) : (
               <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F9FAFB] dark:bg-gray-800 text-[#475467] dark:text-gray-200 border border-[#E4E7EC] dark:border-gray-700 whitespace-nowrap">
                 {user.roleName}

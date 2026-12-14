@@ -35,6 +35,7 @@ import { OwnerNoticeManagement } from "@/components/views/owner/OwnerNoticeManag
 import { OwnerOperationStatistics } from "@/components/views/owner/OwnerOperationStatistics";
 import OwnerMyPage from "@/components/views/owner/OwnerMyPage";
 import { DeveloperDashboard } from "@/components/views/developer/DeveloperDashboard";
+import { DriverOverviewDashboard } from "@/components/views/driver/DriverOverviewDashboard";
 import { DriverDispatchView } from "@/components/views/driver/DriverDispatchView";
 import { DriverHistoryView } from "@/components/views/driver/DriverHistoryView";
 import { DriverVehicleView } from "@/components/views/driver/DriverVehicleView";
@@ -1931,7 +1932,7 @@ export default function Home() {
         ) : activePath === "/driver/vehicle" ? (
           <DriverVehicleView />
         ) : (
-          <DriverDispatchView mode="home" setActivePath={setActivePath} />
+          <DriverOverviewDashboard setActivePath={setActivePath} />
         )
       )}
       {user.role === "developer" && (

@@ -44,7 +44,7 @@ export function DriverHistoryView() {
   );
 
   return (
-    <div className="space-y-4 animate-fadeIn">
+    <div className="space-y-4 pt-4 md:pt-0 animate-fadeIn">
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-[18px] font-bold text-[#101828] dark:text-white">운행 이력 및 수익</h2>

@@ -25,39 +25,33 @@ interface BottomTab {
 const tabsByRole: Partial<Record<UserRole, BottomTab[]>> = {
   driver: [
     { label: "운행홈", path: "/driver", icon: Truck },
-    { label: "오더찾기", path: "/driver/jobs", icon: MapPin },
+    { label: "배차", path: "/driver/jobs", icon: MapPin },
     { label: "운행이력", path: "/driver/history", icon: History },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
   owner: [
     { label: "홈", path: "/owner", icon: LayoutDashboard },
     { label: "배차스케줄", path: "/owner/schedule", icon: Calendar },
     { label: "정산", path: "/owner/revenues", icon: Receipt },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
   site_manager: [
     { label: "관제홈", path: "/site", icon: LayoutDashboard },
     { label: "배차요청", path: "/site/dispatch-request", icon: Truck },
     { label: "배차현황", path: "/site/dispatch", icon: MapPin },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
   site_worker: [
     { label: "관제홈", path: "/site", icon: LayoutDashboard },
     { label: "배차현황", path: "/site/dispatch", icon: Truck },
     { label: "운행이력", path: "/site/history", icon: History },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
   dropoff_manager: [
     { label: "홈", path: "/dropoff", icon: LayoutDashboard },
     { label: "공고관리", path: "/dropoff/dispatch-request", icon: FileText },
     { label: "배차현황", path: "/dropoff/dispatch", icon: Truck },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
   platform_admin: [
     { label: "홈", path: "/admin", icon: LayoutDashboard },
     { label: "승인관리", path: "/admin/approve", icon: ShieldCheck },
     { label: "배차관제", path: "/admin/dispatch-monitor", icon: MapPin },
-    { label: "전체메뉴", path: "#menu", icon: Menu },
   ],
 };
 
@@ -72,7 +66,7 @@ export default function MobileBottomNav() {
 
   return (
     <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-black border-t border-[#E4E7EC] dark:border-gray-800 pb-[env(safe-area-inset-bottom)]">
-      <div className={`grid ${tabs.length === 4 ? "grid-cols-4" : "grid-cols-2"} h-16`}>
+      <div className={`grid ${tabs.length === 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"} h-16`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isMenu = tab.path === "#menu";
