@@ -266,24 +266,11 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
     }
   };
 
-  const handleStartMeter = async (ticket: any) => {
-    if (!native) {
-      setFeedback({
-        type: "info",
-        text: "실시간 GPS 주행 미터기는 덤프링 모바일 앱(WebView) 환경에서 실행됩니다.",
-      });
-      return;
-    }
-    const res = await callNativeBridge("START_METER", {
-      ticketId: ticket.id,
-      ticket,
-    });
-    if (res.ok) {
-      setFeedback({ type: "success", text: "운행 상태를 최신으로 갱신합니다." });
-      fetchData();
-    } else if (res.error) {
-      setFeedback({ type: "error", text: res.error });
-    }
+  const handleStartMeter = (ticket: any) => {
+    try {
+      sessionStorage.setItem("dumpring_active_meter_ticket_id", String(ticket.id));
+    } catch {}
+    setActivePath("/driver/meter");
   };
 
   const handleLaunchNavi = async (ticket: any) => {

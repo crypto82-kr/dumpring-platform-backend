@@ -37,6 +37,7 @@ import OwnerMyPage from "@/components/views/owner/OwnerMyPage";
 import { DeveloperDashboard } from "@/components/views/developer/DeveloperDashboard";
 import { DriverOverviewDashboard } from "@/components/views/driver/DriverOverviewDashboard";
 import { DriverDispatchView } from "@/components/views/driver/DriverDispatchView";
+import { DriverMeterView } from "@/components/views/driver/DriverMeterView";
 import { DriverHistoryView } from "@/components/views/driver/DriverHistoryView";
 import { DriverVehicleView } from "@/components/views/driver/DriverVehicleView";
 
@@ -1929,6 +1930,8 @@ export default function Home() {
           <DriverDispatchView mode="jobs" setActivePath={setActivePath} />
         ) : activePath === "/driver/status" ? (
           <DriverDispatchView mode="status" setActivePath={setActivePath} />
+        ) : activePath === "/driver/meter" ? (
+          <DriverMeterView setActivePath={setActivePath} />
         ) : activePath === "/driver/history" ? (
           <DriverHistoryView />
         ) : activePath === "/driver/vehicle" ? (
