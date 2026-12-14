@@ -17,6 +17,7 @@ import {
   XCircle,
   Calendar,
   Star,
+  Plus,
   X,
 } from "lucide-react";
 
@@ -25,26 +26,14 @@ interface DriverDispatchViewProps {
   setActivePath: (path: string) => void;
 }
 
-const SIDO_LIST = [
-  "전체",
-  "서울",
-  "경기",
-  "인천",
-  "강원",
-  "충북",
-  "충남",
-  "대전",
-  "세종",
-  "전북",
-  "전남",
-  "광주",
-  "경북",
-  "경남",
-  "대구",
-  "울산",
-  "부산",
-  "제주",
-];
+const KOREAN_REGIONS: Record<string, string[]> = {
+  서울특별시: ["영등포구", "강남구", "마포구", "서초구", "송파구"],
+  경기도: ["김포시", "인천 검단", "고양시", "성남시", "수원시"],
+  인천광역시: ["서구", "중구", "남동구", "부평구"],
+  강원도: ["춘천시", "원주시", "강릉시"],
+};
+
+const SIDO_LIST = ["전체", ...Object.keys(KOREAN_REGIONS)];
 
 const DISPATCH_STATUS_MAP: Record<string, { label: string; color: string }> = {
   ACCEPTED: { label: "배차 수락", color: "bg-emerald-500/15 text-emerald-600 border-emerald-500/30" },
@@ -86,8 +75,14 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   const [myCars, setMyCars] = useState<any[]>([]);
   const [todaySummary, setTodaySummary] = useState({ count: 0, fare: 0 });
   const [selectedSido, setSelectedSido] = useState("전체");
+  const [selectedSigungu, setSelectedSigungu] = useState("전체");
   const [selectedDate, setSelectedDate] = useState("");
   const [useFavoritesOnly, setUseFavoritesOnly] = useState(false);
+  const [favorites, setFavorites] = useState<any[]>([]);
+  const [showAddFavoriteModal, setShowAddFavoriteModal] = useState(false);
+  const [favTempSido, setFavTempSido] = useState("");
+  const [favTempSigungu, setFavTempSigungu] = useState("전체");
+  const [isSavingFavorite, setIsSavingFavorite] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedJobModal, setSelectedJobModal] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -99,6 +94,30 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
     if (mode === "jobs") setActiveTab("search");
   }, [mode]);
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("dumpring_driver_favorites_filter");
+      if (saved === "true") setUseFavoritesOnly(true);
+    } catch {}
+  }, []);
+
+  const fetchFavorites = useCallback(async () => {
+    const token = getToken();
+    if (!token) return;
+    try {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/dispatch/favorites`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFavorites(Array.isArray(data) ? data : []);
+      }
+    } catch (e) {
+      console.error("즐겨찾는 지역 조회 실패:", e);
+    }
+  }, []);
+
   const fetchData = useCallback(async () => {
     const token = getToken();
     if (!token) {
@@ -109,9 +128,17 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
     try {
       const baseUrl = getApiBaseUrl();
       const params = new URLSearchParams();
-      if (selectedSido !== "전체") params.set("sido", selectedSido);
+      params.set("limit", "30");
+      params.set("offset", "0");
+      if (searchQuery.trim()) params.set("search", searchQuery.trim());
       if (selectedDate) params.set("work_date", selectedDate);
-      const query = params.toString() ? `?${params.toString()}` : "";
+      if (useFavoritesOnly) {
+        params.set("use_favorites", "true");
+      } else {
+        if (selectedSido !== "전체") params.set("sido", selectedSido);
+        if (selectedSigungu !== "전체") params.set("sigungu", selectedSigungu);
+      }
+      const query = `?${params.toString()}`;
 
       const [ticketsRes, jobsRes, carsRes, histRes] = await Promise.all([
         fetch(`${baseUrl}/api/dispatch/active-tickets`, {
@@ -163,11 +190,74 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
     } finally {
       setIsLoading(false);
     }
-  }, [selectedSido, selectedDate, mode]);
+  }, [selectedSido, selectedSigungu, selectedDate, useFavoritesOnly, searchQuery, mode]);
 
   useEffect(() => {
+    fetchFavorites();
     fetchData();
-  }, [fetchData]);
+  }, [fetchFavorites, fetchData]);
+
+  const handleToggleFavoritesOnly = (checked: boolean) => {
+    setUseFavoritesOnly(checked);
+    try {
+      localStorage.setItem("dumpring_driver_favorites_filter", String(checked));
+    } catch {}
+  };
+
+  const handleAddFavorite = async () => {
+    if (!favTempSido) {
+      setFeedback({ type: "error", text: "시/도를 먼저 선택해 주세요." });
+      return;
+    }
+    const token = getToken();
+    if (!token) return;
+    setIsSavingFavorite(true);
+    try {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/dispatch/favorites`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ sido: favTempSido, sigungu: favTempSigungu || "전체" }),
+      });
+      if (res.ok) {
+        setShowAddFavoriteModal(false);
+        setFavTempSido("");
+        setFavTempSigungu("전체");
+        setFeedback({ type: "success", text: `⭐ ${favTempSido} ${favTempSigungu} 관심지역 추가 완료` });
+        await fetchFavorites();
+        if (useFavoritesOnly) await fetchData();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        setFeedback({ type: "error", text: err?.detail || "관심지역 등록에 실패했습니다." });
+      }
+    } catch {
+      setFeedback({ type: "error", text: "관심지역 등록 중 오류가 발생했습니다." });
+    } finally {
+      setIsSavingFavorite(false);
+    }
+  };
+
+  const handleDeleteFavorite = async (favId: number) => {
+    const token = getToken();
+    if (!token) return;
+    try {
+      const baseUrl = getApiBaseUrl();
+      const res = await fetch(`${baseUrl}/api/dispatch/favorites/${favId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        setFeedback({ type: "info", text: "정상적으로 관심지역이 해제되었습니다." });
+        await fetchFavorites();
+        if (useFavoritesOnly) await fetchData();
+      }
+    } catch {
+      setFeedback({ type: "error", text: "관심지역 해제에 실패했습니다." });
+    }
+  };
 
   const handleStartMeter = async (ticket: any) => {
     if (!native) {
@@ -292,7 +382,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   return (
     <div className="space-y-4 animate-fadeIn">
       {/* Flutter AppBar.bottom TabBar 스타일 상단 2탭 ("공고 검색" | "배차 현황") */}
-      <div className="sticky top-14 md:top-0 z-20 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 md:mx-0 md:mt-0 px-4 md:px-0 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 flex items-center justify-between">
+      <div className="sticky top-14 md:top-0 z-20 -mx-5 sm:-mx-6 md:mx-0 px-4 md:px-0 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 flex items-center justify-between">
         <div className="grid grid-cols-2 flex-1">
           <button
             type="button"
@@ -365,53 +455,175 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
       {/* ==================== 탭 1: 공고 검색 ==================== */}
       {activeTab === "search" && (
         <div className="space-y-4">
-          {/* 📍 전국 현장 공고 검색 패널 (Flutter _buildLocationFilterPanel 동일) */}
+          {/* 📍 전국 현장 공고 검색 패널 (Flutter _buildLocationFilterPanel & _buildFavoritesManager 1:1 동일) */}
           <div className="dr-card space-y-3">
-            <div className="flex items-center justify-between">
+            {/* 헤더: 제목 + 관심지역 체크 + 추가 버튼 */}
+            <div className="flex items-center justify-between gap-2">
               <h3 className="text-[14px] font-bold text-[#101828] dark:text-white">
                 📍 전국 현장 공고 검색
               </h3>
-              <label className="flex items-center gap-1.5 text-[11px] font-semibold text-[#475467] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={useFavoritesOnly}
-                  onChange={(e) => setUseFavoritesOnly(e.target.checked)}
-                  className="rounded accent-[#465FFF]"
-                />
-                <Star className="w-3.5 h-3.5 text-[#F79009]" />
-                관심지역
-              </label>
+              <div className="flex items-center gap-2 shrink-0">
+                <label className="flex items-center gap-1 text-[11px] font-semibold text-[#475467] cursor-pointer select-none">
+                  <span>관심지역</span>
+                  <input
+                    type="checkbox"
+                    checked={useFavoritesOnly}
+                    onChange={(e) => handleToggleFavoritesOnly(e.target.checked)}
+                    className="rounded accent-[#465FFF]"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setShowAddFavoriteModal(true)}
+                  className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#465FFF] hover:underline px-1.5 py-1 rounded-md active:scale-95"
+                >
+                  <Plus className="w-3 h-3" />
+                  추가
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <select
-                value={selectedSido}
-                onChange={(e) => setSelectedSido(e.target.value)}
-                className="dr-input font-semibold"
+            {/* 검색창 + [조회] 버튼 */}
+            <div className="flex items-center gap-2">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#465FFF] absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && fetchData()}
+                  placeholder="현장명, 하차지 또는 현장 ID 입력"
+                  className="dr-input w-full pl-9"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={fetchData}
+                className="dr-btn-primary shrink-0 px-4 h-[44px] flex items-center justify-center text-[13px]"
               >
-                {SIDO_LIST.map((s) => (
-                  <option key={s} value={s}>
-                    시/도: {s}
-                  </option>
-                ))}
-              </select>
+                조회
+              </button>
+            </div>
+
+            {/* 날짜 필터 칩 (전체 | 오늘 | 내일 | 날짜선택) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              {(() => {
+                const todayStr = new Date().toISOString().slice(0, 10);
+                const tmr = new Date();
+                tmr.setDate(tmr.getDate() + 1);
+                const tmrStr = tmr.toISOString().slice(0, 10);
+                const chips = [
+                  { label: "전체", val: "" },
+                  { label: "오늘", val: todayStr },
+                  { label: "내일", val: tmrStr },
+                ];
+                return chips.map((c) => {
+                  const active = selectedDate === c.val;
+                  return (
+                    <button
+                      key={c.label}
+                      type="button"
+                      onClick={() => setSelectedDate(c.val)}
+                      className={`px-3 py-1.5 rounded-full text-[11px] font-bold border shrink-0 transition-colors ${
+                        active
+                          ? "bg-[#465FFF] text-white border-[#465FFF]"
+                          : "bg-white dark:bg-gray-900 text-[#475467] border-[#E4E7EC] dark:border-gray-700"
+                      }`}
+                    >
+                      {c.label}
+                    </button>
+                  );
+                });
+              })()}
               <input
                 type="date"
                 value={selectedDate}
                 onChange={(e) => setSelectedDate(e.target.value)}
-                className="dr-input font-semibold"
+                className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white dark:bg-gray-900 text-[#475467] border border-[#E4E7EC] dark:border-gray-700 shrink-0"
               />
             </div>
 
-            <div className="relative">
-              <Search className="w-4 h-4 text-[#98A2B3] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="상차지, 하차지, 현장명 검색..."
-                className="dr-input w-full pl-9"
-              />
+            {/* 시/도 + 시/군/구 2단계 지역 필터 */}
+            {!useFavoritesOnly && (
+              <div className="grid grid-cols-2 gap-2">
+                <select
+                  value={selectedSido}
+                  onChange={(e) => {
+                    setSelectedSido(e.target.value);
+                    setSelectedSigungu("전체");
+                  }}
+                  className="dr-input font-semibold"
+                >
+                  {SIDO_LIST.map((s) => (
+                    <option key={s} value={s}>
+                      시/도: {s}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={selectedSigungu}
+                  onChange={(e) => setSelectedSigungu(e.target.value)}
+                  disabled={selectedSido === "전체"}
+                  className="dr-input font-semibold disabled:opacity-50"
+                >
+                  <option value="전체">시/군/구: 전체</option>
+                  {(KOREAN_REGIONS[selectedSido] || []).map((sg) => (
+                    <option key={sg} value={sg}>
+                      {sg}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* 관심지역 즐겨찾기 칩 목록 (Flutter _buildFavoritesManager 동일) */}
+            <div className="pt-1 border-t border-[#E4E7EC] dark:border-gray-800">
+              {favorites.length === 0 ? (
+                <p className="text-[11px] text-[#475467] dark:text-gray-400 py-1">
+                  등록된 관심 지역이 없습니다. 우측 상단의 &apos;추가&apos; 버튼을 눌러 등록해 보세요.
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2 pt-1.5">
+                  {favorites.map((fav) => {
+                    const displayLabel =
+                      fav.sigungu === "전체" ? `${fav.sido} 전체` : `${fav.sido} ${fav.sigungu}`;
+                    const isSelected =
+                      !useFavoritesOnly &&
+                      selectedSido === fav.sido &&
+                      selectedSigungu === fav.sigungu;
+                    return (
+                      <div
+                        key={fav.id}
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                          isSelected
+                            ? "bg-[#465FFF]/15 text-[#465FFF] border-[#465FFF]/40"
+                            : "bg-white dark:bg-gray-900 text-[#101828] dark:text-gray-200 border-[#E4E7EC] dark:border-gray-700"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleToggleFavoritesOnly(false);
+                            setSelectedSido(fav.sido);
+                            setSelectedSigungu(fav.sigungu || "전체");
+                          }}
+                          className="text-left"
+                        >
+                          {displayLabel}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteFavorite(fav.id)}
+                          className="text-[#F04438] hover:opacity-75"
+                          aria-label="관심지역 삭제"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
 
@@ -631,6 +843,82 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
               </div>
             </div>
           </section>
+        </div>
+      )}
+
+      {/* ==================== 관심지역 즐겨찾기 추가 모달 (Flutter _showAddFavoriteDialog 동일) ==================== */}
+      {showAddFavoriteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-[16px] bg-white dark:bg-gray-900 border border-[#E4E7EC] dark:border-gray-700 p-5 space-y-4 animate-fadeIn">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E4E7EC] dark:border-gray-800">
+              <h3 className="text-[16px] font-bold text-[#101828] dark:text-white flex items-center gap-1.5">
+                <Star className="w-4 h-4 text-[#F79009] fill-[#F79009]" />
+                관심지역 즐겨찾기 추가
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowAddFavoriteModal(false)}
+                className="p-1 text-[#98A2B3] hover:text-[#101828]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="block text-[12px] font-semibold text-[#475467] mb-1">시/도 선택</label>
+                <select
+                  value={favTempSido}
+                  onChange={(e) => {
+                    setFavTempSido(e.target.value);
+                    setFavTempSigungu("전체");
+                  }}
+                  className="dr-input w-full"
+                >
+                  <option value="">시/도를 선택하세요</option>
+                  {Object.keys(KOREAN_REGIONS).map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-[12px] font-semibold text-[#475467] mb-1">시/군/구 선택</label>
+                <select
+                  value={favTempSigungu}
+                  onChange={(e) => setFavTempSigungu(e.target.value)}
+                  disabled={!favTempSido}
+                  className="dr-input w-full disabled:opacity-50"
+                >
+                  <option value="전체">전체</option>
+                  {(KOREAN_REGIONS[favTempSido] || []).map((sg) => (
+                    <option key={sg} value={sg}>
+                      {sg}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAddFavoriteModal(false)}
+                className="px-4 py-2.5 rounded-[10px] border border-[#D0D5DD] text-[13px] font-bold text-[#475467]"
+              >
+                취소
+              </button>
+              <button
+                type="button"
+                disabled={isSavingFavorite}
+                onClick={handleAddFavorite}
+                className="dr-btn-primary text-[13px] py-2.5"
+              >
+                {isSavingFavorite ? "저장 중..." : "저장"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
