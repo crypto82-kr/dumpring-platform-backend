@@ -208,12 +208,29 @@ table td span[class*="rounded"] {
   flex-shrink: 0;
 }
 
-/* Mobile Responsive & WebView Safety (이중 스크롤 방지를 위해 table display:block 제거, 바깥 overflow-x-auto만 사용) */
+/* Mobile Responsive & Flutter App Design Parity */
+@utility dr-card {
+  @apply bg-white dark:bg-gray-900 border border-[#E4E7EC] dark:border-gray-800 rounded-[16px] p-4 shadow-none;
+}
+
+@utility dr-input {
+  @apply h-[44px] bg-white dark:bg-gray-900 border border-[#D0D5DD] dark:border-gray-700 rounded-[10px] px-3.5 text-[13px] text-[#101828] dark:text-white placeholder:text-[#98A2B3] focus:outline-none focus:border-[#465FFF] focus:ring-1 focus:ring-[#465FFF];
+}
+
+@utility dr-btn-primary {
+  @apply bg-[#465FFF] hover:bg-[#3641F5] text-white font-bold text-[14px] rounded-[10px] px-4 py-3 transition-colors active:scale-[0.98] disabled:opacity-50;
+}
+
+@utility dr-btn-warning {
+  @apply bg-[#F79009] hover:bg-[#DC7D05] text-[#101828] font-bold text-[12px] rounded-[20px] px-4 py-2.5 transition-colors active:scale-[0.98] disabled:opacity-50;
+}
 @media (max-width: 767px) {
   html,
   body {
     max-width: 100vw;
     overflow-x: hidden;
+    background-color: #F9FAFB;
+    color: #101828;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -239,6 +256,19 @@ table td span[class*="rounded"] {
     max-width: 100%;
     white-space: nowrap;
     flex-shrink: 0;
+  }
+
+  /* Flatten heavy PC card shadows to match Flutter 1px border style */
+  main .shadow-xl,
+  main .shadow-lg,
+  main .shadow-2xl,
+  main .shadow-md {
+    box-shadow: none !important;
+  }
+
+  main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  main select {
+    min-height: 42px;
   }
 }
 

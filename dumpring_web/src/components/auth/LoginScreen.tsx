@@ -123,27 +123,12 @@ export default function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-stretch md:items-center justify-center bg-white md:bg-slate-900/5 dark:bg-slate-950 p-0 md:p-8 relative overflow-hidden font-sans">
+    <div className="min-h-screen w-full flex items-stretch md:items-center justify-center bg-[#F9FAFB] dark:bg-slate-950 p-0 md:p-8 relative overflow-hidden font-sans">
       {/* Decorative background blur shapes */}
       <div className="hidden md:block absolute -top-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="hidden md:block absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none"></div>
 
-      <div className="w-full md:max-w-5xl min-h-screen md:min-h-0 bg-white dark:bg-slate-900 rounded-none md:rounded-3xl border-0 md:border border-slate-200/90 dark:border-slate-800 shadow-none md:shadow-2xl overflow-hidden flex flex-col md:grid md:grid-cols-12 relative z-10">
-        {/* 모바일 전용 컴팩트 브랜드 헤더 (스크롤 없이 바로 로그인 폼 노출) */}
-        <div className="md:hidden bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white px-6 py-6 flex items-center gap-3.5 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center font-black text-lg text-white shadow-md shrink-0">
-            D
-          </div>
-          <div className="min-w-0">
-            <div className="text-base font-black tracking-wide text-white leading-tight">
-              DUMPRING
-            </div>
-            <div className="text-[11px] font-semibold text-blue-200/90 mt-0.5 truncate">
-              현장 · 사토장 · 운송사 · 기사 통합 플랫폼
-            </div>
-          </div>
-        </div>
-
+      <div className="w-full md:max-w-5xl min-h-screen md:min-h-0 bg-white dark:bg-slate-900 rounded-none md:rounded-3xl border-0 md:border border-[#E4E7EC] dark:border-slate-800 shadow-none md:shadow-2xl overflow-hidden flex flex-col md:grid md:grid-cols-12 relative z-10">
         {/* 좌측 엔터프라이즈 브랜드 패널 (PC 전용 7칸) */}
         <div className="hidden md:flex md:col-span-7 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-8 md:p-12 flex-col justify-between relative overflow-hidden break-keep">
           {/* 배경 그래픽 패턴 */}
@@ -230,17 +215,23 @@ export default function LoginScreen() {
           </div>
         </div>
 
-        {/* 우측 로그인 폼 영역 (5칸) */}
+        {/* 우측 로그인 폼 영역 (5칸 / 모바일 전체) */}
         <div className="flex-1 md:col-span-5 p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white dark:bg-slate-900">
-          <div className="space-y-2 mb-8">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 text-[11px] font-extrabold">
+          <div className="space-y-2 mb-6 md:mb-8">
+            <div className="md:hidden flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-[10px] bg-[#465FFF] flex items-center justify-center font-black text-base text-white">
+                D
+              </div>
+              <span className="text-[18px] font-extrabold text-[#101828] dark:text-white">덤프링</span>
+            </div>
+            <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/50 text-[#465FFF] dark:text-blue-400 text-[11px] font-extrabold">
               <Lock className="w-3 h-3" />
               덤프링 로그인
             </div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-[22px] font-extrabold text-[#101828] dark:text-white tracking-tight">
               환영합니다
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+            <p className="text-[13px] text-[#475467] dark:text-slate-400 font-medium leading-relaxed">
               가입하신 휴대폰 번호와 비밀번호를 입력하여 로그인해 주세요.
             </p>
           </div>

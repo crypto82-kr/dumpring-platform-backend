@@ -25,23 +25,23 @@ export function PlatformAdminOverviewDashboard({
   disputes,
 }: PlatformAdminOverviewDashboardProps) {
   return (
-    <div className="space-y-6 animate-fadeIn">
+    <div className="space-y-5 animate-fadeIn">
       {/* Cards Header Summary */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
         {[
-          { title: "오늘 매칭 배차 수송", val: "142 건", change: "+18.4% 지난주 대비", icon: MapPin, color: "bg-blue-50 text-blue-600" },
-          { title: "실시간 운행 덤프 트럭", val: "89 대", change: "가동률 84.2%", icon: MapPin, color: "bg-emerald-50 text-emerald-600" },
-          { title: "이번 달 누적 수수료 매출", val: "₩24,800,000", change: "목표 달성률 92%", icon: MapPin, color: "bg-purple-50 text-purple-600" },
-          { title: "미결 분쟁 / 승인 대기", val: "6 건", change: "긴급 처리 필요 2건", icon: MapPin, color: "bg-amber-50 text-amber-600" }
+          { title: "오늘 매칭 배차 수송", val: "142 건", change: "+18.4% 지난주 대비", icon: MapPin, color: "bg-[#465FFF]/10 text-[#465FFF]" },
+          { title: "실시간 운행 덤프 트럭", val: "89 대", change: "가동률 84.2%", icon: MapPin, color: "bg-[#12B76A]/10 text-[#12B76A]" },
+          { title: "이번 달 누적 수수료 매출", val: "₩24,800,000", change: "목표 달성률 92%", icon: MapPin, color: "bg-[#465FFF]/10 text-[#465FFF]" },
+          { title: "미결 분쟁 / 승인 대기", val: "6 건", change: "긴급 처리 필요 2건", icon: MapPin, color: "bg-[#F79009]/10 text-[#F79009]" }
         ].map((c, idx) => (
-          <div key={idx} className="p-6 rounded-2xl bg-white border border-slate-200 flex justify-between items-center shadow-xl">
-            <div>
-              <p className="text-xs font-semibold text-slate-600">{c.title}</p>
-              <h3 className="text-xl font-black mt-2 text-slate-900">{c.val}</h3>
-              <span className="text-[10px] text-slate-500 font-medium block mt-1">{c.change}</span>
+          <div key={idx} className="dr-card md:p-6 flex justify-between items-center gap-2">
+            <div className="min-w-0">
+              <p className="text-[12px] font-semibold text-[#475467] truncate">{c.title}</p>
+              <h3 className="text-[18px] md:text-xl font-black mt-1.5 text-[#101828] truncate">{c.val}</h3>
+              <span className="text-[10px] text-[#98A2B3] font-medium block mt-1 truncate">{c.change}</span>
             </div>
-            <div className={`p-3 rounded-xl ${c.color} border border-slate-200`}>
-              <c.icon className="w-6 h-6" />
+            <div className={`p-2.5 md:p-3 rounded-[10px] ${c.color} shrink-0`}>
+              <c.icon className="w-5 h-5 md:w-6 md:h-6" />
             </div>
           </div>
         ))}

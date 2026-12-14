@@ -39,16 +39,18 @@ export function DriverVehicleView() {
   }, []);
 
   return (
-    <div className="space-y-5 animate-fadeIn">
+    <div className="space-y-4 animate-fadeIn">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">내 차량 관리</h2>
-          <p className="text-xs text-slate-500 mt-0.5">배정 및 등록된 덤프트럭 정보를 확인합니다.</p>
+          <h2 className="text-[18px] font-bold text-[#101828] dark:text-white">내 차량 관리</h2>
+          <p className="text-[12px] text-[#475467] dark:text-gray-400 mt-0.5">
+            배정 및 등록된 덤프트럭 정보를 확인합니다.
+          </p>
         </div>
         <button
           type="button"
           onClick={loadCars}
-          className="p-2 rounded-xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700"
+          className="p-2.5 rounded-[10px] bg-white dark:bg-gray-900 border border-[#E4E7EC] dark:border-gray-800 text-[#475467] active:scale-95"
           aria-label="새로고침"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
@@ -56,31 +58,28 @@ export function DriverVehicleView() {
       </div>
 
       {cars.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 text-center text-xs text-slate-500">
+        <div className="dr-card py-8 text-center text-[12px] text-[#475467]">
           {isLoading ? "차량 정보를 불러오는 중입니다..." : "등록되거나 배정된 차량이 없습니다."}
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {cars.map((car, idx) => (
-            <div
-              key={car.id ?? idx}
-              className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 space-y-2.5"
-            >
+            <div key={car.id ?? idx} className="dr-card space-y-2.5">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-brand-50 text-brand-600">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2.5 rounded-[10px] bg-[#465FFF]/10 text-[#465FFF]">
                     <Truck className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-black text-slate-900 dark:text-white">
+                    <div className="text-[15px] font-bold text-[#101828] dark:text-white">
                       {car.car_number || car.vehicle_number || "차량번호 미상"}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-[12px] text-[#475467] dark:text-gray-400">
                       {car.tonnage_type || car.tonnage || "25톤"} · {car.car_model || "덤프트럭"}
                     </div>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#12B76A]/10 text-[#12B76A]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   {car.is_approved === false ? "승인대기" : "운행가능"}
                 </span>

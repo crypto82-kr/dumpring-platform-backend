@@ -71,7 +71,7 @@ export default function MobileBottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-[env(safe-area-inset-bottom)]">
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-black border-t border-[#E4E7EC] dark:border-gray-800 pb-[env(safe-area-inset-bottom)]">
       <div className={`grid ${tabs.length === 4 ? "grid-cols-4" : "grid-cols-2"} h-16`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -90,8 +90,8 @@ export default function MobileBottomNav() {
               }}
               className={`flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-colors active:scale-95 ${
                 isActive
-                  ? "text-brand-600 dark:text-brand-400"
-                  : "text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                  ? "text-[#465FFF] dark:text-brand-400"
+                  : "text-[#667085] dark:text-gray-400 hover:text-[#101828] dark:hover:text-gray-200"
               }`}
             >
               <Icon className={`w-5 h-5 ${isActive ? "stroke-[2.5]" : ""}`} />

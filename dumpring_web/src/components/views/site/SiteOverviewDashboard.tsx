@@ -898,7 +898,92 @@ export default function SiteOverviewDashboard({
   }, [visibleSitesTelemetry, activeSelectedSiteName, dispatchRequestList, registeredDropoffList]);
 
   return (
-    <div className="w-screen h-screen bg-slate-50 text-slate-800 flex flex-col overflow-hidden select-none font-sans">
+    <>
+      {/* ==================== 모바일 전용 현장 홈 (Flutter 디자인 규격) ==================== */}
+      <div className="md:hidden p-5 space-y-4 bg-[#F9FAFB] text-[#101828] min-h-screen">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-[18px] font-bold text-[#101828]">현장 통합 관제</h2>
+            <p className="text-[12px] text-[#475467] mt-0.5">금일 배차 현황 및 반출 실적을 확인합니다.</p>
+          </div>
+          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#12B76A]/10 text-[#12B76A]">
+            실시간 연동
+          </span>
+        </div>
+
+        {/* 2x2 KPI 카드 */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="dr-card">
+            <div className="text-[12px] font-semibold text-[#475467]">가동 현장</div>
+            <div className="text-[22px] font-black text-[#101828] mt-1">{globalCounts.activeSiteCount} 곳</div>
+          </div>
+          <div className="dr-card">
+            <div className="text-[12px] font-semibold text-[#475467]">목표 투입 차량</div>
+            <div className="text-[22px] font-black text-[#465FFF] mt-1">{globalCounts.totalPlannedTrucks} 대</div>
+          </div>
+          <div className="dr-card">
+            <div className="text-[12px] font-semibold text-[#475467]">정상 운행·완료</div>
+            <div className="text-[22px] font-black text-[#12B76A] mt-1">{globalCounts.totalNormalOperationCount} 건</div>
+          </div>
+          <div className="dr-card">
+            <div className="text-[12px] font-semibold text-[#475467]">배차 부족</div>
+            <div className="text-[22px] font-black text-[#F04438] mt-1">{globalCounts.totalShortageTrucks} 대</div>
+          </div>
+        </div>
+
+        {/* 빠른 메뉴 버튼 */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => setActivePath && setActivePath("/site/dispatch-request")}
+            className="dr-btn-primary text-center"
+          >
+            배차 요청하기
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePath && setActivePath("/site/dispatch")}
+            className="py-3 px-4 rounded-[10px] bg-white border border-[#D0D5DD] text-[14px] font-bold text-[#101828] active:scale-[0.98]"
+          >
+            배차 현황 보기
+          </button>
+        </div>
+
+        {/* 현장별 요약 카드 */}
+        <div className="space-y-2.5">
+          <h3 className="text-[14px] font-bold text-[#101828]">현장별 운행 현황 ({sitesTelemetry.length})</h3>
+          {sitesTelemetry.length === 0 ? (
+            <div className="dr-card text-center text-[12px] text-[#475467] py-6">
+              등록된 현장 데이터가 없습니다.
+            </div>
+          ) : (
+            sitesTelemetry.map((s) => (
+              <div
+                key={s.id}
+                onClick={() => setActivePath && setActivePath("/site/dispatch")}
+                className="dr-card space-y-2 cursor-pointer active:scale-[0.99]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-[14px] font-bold text-[#101828]">{s.name}</div>
+                    <div className="text-[12px] text-[#475467]">부족 {s.shortageCount}대 · 매칭 {s.matchedTotal}건</div>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#465FFF]/10 text-[#465FFF] shrink-0">
+                    진행 {s.planned > 0 ? Math.min(100, Math.round(((s.completed + s.activeMoving) / s.planned) * 100)) : 0}%
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[12px] pt-2 border-t border-[#E4E7EC]">
+                  <span className="text-[#475467]">배정 {s.planned}대</span>
+                  <span className="font-bold text-[#12B76A]">운행 {s.activeMoving} · 완료 {s.completed}</span>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* ==================== PC 전용 JENNIFER 풀스크린 관제 월보드 ==================== */}
+      <div className="hidden md:flex w-screen h-screen bg-slate-50 text-slate-800 flex-col overflow-hidden select-none font-sans">
       <style jsx>{`
         @keyframes jenniferSweepX {
           0% {
@@ -2521,6 +2606,7 @@ export default function SiteOverviewDashboard({
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

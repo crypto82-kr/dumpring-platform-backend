@@ -45,7 +45,7 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
 
   if (isFullScreenDashboard) {
     return (
-      <div className="relative w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-slate-50">
+      <div className="relative w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#F9FAFB] md:bg-slate-50">
         {/* 좌측 슬라이드 메뉴 드로어 (대시보드에서 메뉴 호출 시에만 오버레이로 표시) */}
         {isDrawerOpen && (
           <div className="fixed inset-0 z-50 flex">
@@ -59,8 +59,10 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
           </div>
         )}
 
-        {/* Full-Screen Wallboard Content */}
-        <main className="w-full min-h-screen md:h-full md:overflow-hidden pb-20 md:pb-0 bg-slate-50">
+        <MobileHeader />
+
+        {/* Full-Screen Wallboard Content (모바일에서는 Flutter 스타일 현장 홈) */}
+        <main className="w-full min-h-screen md:h-full md:overflow-hidden pb-20 md:pb-0 bg-[#F9FAFB] md:bg-slate-50">
           {children}
         </main>
         <MobileBottomNav />
@@ -89,7 +91,7 @@ export default function AppContent({ children }: { children: React.ReactNode }) 
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 bg-gray-50 dark:bg-gray-900">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#F9FAFB] dark:bg-gray-900">
         <MobileHeader />
         <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
           {children}

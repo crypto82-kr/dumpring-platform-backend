@@ -153,45 +153,45 @@ export function OwnerOverviewDashboard({ setActivePath }: OwnerOverviewDashboard
   ];
 
   return (
-    <div className="space-y-6 animate-fadeIn">
+    <div className="space-y-5 animate-fadeIn">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4E7EC] pb-4">
         <div>
-          <h2 className="text-xl font-extrabold text-slate-900">차주 · 운송사 통합 관제 대시보드</h2>
-          <p className="text-xs text-slate-500 mt-1">
+          <h2 className="text-[18px] md:text-xl font-bold text-[#101828]">차주 · 운송사 통합 관제 대시보드</h2>
+          <p className="text-[12px] text-[#475467] mt-1">
             소속 덤프 차량의 실시간 배차 운행 현황과 운반비 정산 내역을 한눈에 관리합니다.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold text-xs border border-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#12B76A]/10 text-[#12B76A] font-bold text-xs">
+            <span className="w-2 h-2 rounded-full bg-[#12B76A] animate-ping" />
             소속 차량 GPS 전자전표 실시간 연동 중
           </span>
         </div>
       </div>
 
       {/* 1. KPI Summary 4 Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {kpiCards.map((card, idx) => {
           const Icon = card.icon;
           return (
             <div
               key={idx}
               onClick={() => setActivePath(card.targetPath)}
-              className="p-5 rounded-2xl bg-white border border-slate-200 shadow-md hover:shadow-lg hover:border-blue-300 transition-all cursor-pointer group"
+              className="dr-card hover:border-[#465FFF] transition-all cursor-pointer group"
             >
-              <div className="flex justify-between items-start">
-                <span className="text-xs font-bold text-slate-500 group-hover:text-blue-600 transition-colors">
+              <div className="flex justify-between items-start gap-1">
+                <span className="text-[12px] font-semibold text-[#475467] group-hover:text-[#465FFF] transition-colors">
                   {card.label}
                 </span>
-                <div className={`p-2 rounded-xl border ${card.iconBg}`}>
+                <div className={`p-1.5 md:p-2 rounded-[10px] border shrink-0 ${card.iconBg}`}>
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
-              <div className="text-2xl font-black text-slate-900 mt-2">{card.value}</div>
-              <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-slate-100">
-                <span className="text-[11px] font-semibold text-slate-500 truncate">{card.sub}</span>
-                <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border shrink-0 ${card.badgeColor}`}>
+              <div className="text-[20px] md:text-[22px] font-black text-[#101828] mt-2 truncate">{card.value}</div>
+              <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-[#E4E7EC] gap-1">
+                <span className="text-[11px] font-medium text-[#475467] truncate">{card.sub}</span>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${card.badgeColor}`}>
                   {card.badge}
                 </span>
               </div>
@@ -201,20 +201,20 @@ export function OwnerOverviewDashboard({ setActivePath }: OwnerOverviewDashboard
       </div>
 
       {/* 2. Middle Section: Today's Active Fleet Dispatch & Settlement Status */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         {/* Left (2 cols): 실시간 소속 차량 배차 및 운행 현황 */}
-        <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 shadow-xl space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div className="lg:col-span-2 dr-card md:p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4E7EC] pb-3">
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900">금일 소속 차량 배차 및 운행 현황</h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <h3 className="font-bold text-[14px] text-[#101828]">금일 소속 차량 배차 및 운행 현황</h3>
+              <p className="text-[11px] text-[#475467] mt-0.5">
                 현재 현장에 투입되어 운행 중인 소속 덤프트럭의 실시간 상·하차 상태입니다.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setActivePath("/owner/schedule")}
-              className="text-xs text-blue-600 font-extrabold hover:underline flex items-center gap-1"
+              className="text-xs text-[#465FFF] font-bold hover:underline flex items-center gap-1 shrink-0"
             >
               배차 스케줄러 이동 <ArrowRight className="w-3.5 h-3.5" />
             </button>

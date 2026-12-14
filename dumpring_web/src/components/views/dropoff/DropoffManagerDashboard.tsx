@@ -199,64 +199,64 @@ export function DropoffManagerDashboard({
   const soilRevenue = totalVolume * soilUnitPrice;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Upper Grid: Real-time Capacity Statistics & Soil Settlement */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
         {/* Capacity Statistics */}
-        <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+        <div className="lg:col-span-2 dr-card md:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
-              <h2 className="font-extrabold text-base text-slate-800">하차지 실시간 상태 & 정보 통계</h2>
-              <span className="flex items-center gap-1.5 text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+            <div className="flex items-center justify-between mb-4 border-b border-[#E4E7EC] pb-2">
+              <h2 className="font-bold text-[15px] md:text-base text-[#101828]">하차지 실시간 상태 & 정보 통계</h2>
+              <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#465FFF] bg-[#465FFF]/10 px-2.5 py-0.5 rounded-full">
                 실시간 반입 연계
               </span>
             </div>
             <div className="space-y-4">
               <div>
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-slate-600 font-semibold">{currentDropForStats?.name || "선택된 사토장"} (현재 잔여 용량)</span>
-                  <span className="font-black text-blue-600">{capacityPercentage}% ({totalVolume.toLocaleString()} / {maxCapacity.toLocaleString()} ㎥)</span>
+                  <span className="text-[#475467] font-semibold">{currentDropForStats?.name || "선택된 사토장"} (현재 잔여 용량)</span>
+                  <span className="font-black text-[#465FFF]">{capacityPercentage}% ({totalVolume.toLocaleString()} / {maxCapacity.toLocaleString()} ㎥)</span>
                 </div>
-                <div className="w-full h-3.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 overflow-hidden border border-slate-200">
+                <div className="w-full h-3 rounded-full bg-[#F9FAFB] overflow-hidden border border-[#E4E7EC]">
                   <div
-                    className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-500"
+                    className="h-full bg-[#465FFF] rounded-full transition-all duration-500"
                     style={{ width: `${capacityPercentage}%` }}
                   ></div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 text-center mt-2">
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-[10px] text-slate-500 font-bold uppercase">오전 반입량</p>
-                  <p className="text-base font-black text-slate-800 mt-1">2,850 ㎥</p>
+              <div className="grid grid-cols-3 gap-2.5 md:gap-4 text-center mt-2">
+                <div className="p-3 rounded-[12px] bg-[#F9FAFB] border border-[#E4E7EC]">
+                  <p className="text-[10px] text-[#475467] font-bold uppercase">오전 반입량</p>
+                  <p className="text-[14px] md:text-base font-black text-[#101828] mt-1">2,850 ㎥</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-[10px] text-slate-500 font-bold uppercase">오늘 추가 반입</p>
-                  <p className="text-base font-black text-emerald-600 mt-1">+{verifiedVolume.toLocaleString()} ㎥</p>
+                <div className="p-3 rounded-[12px] bg-[#F9FAFB] border border-[#E4E7EC]">
+                  <p className="text-[10px] text-[#475467] font-bold uppercase">오늘 추가 반입</p>
+                  <p className="text-[14px] md:text-base font-black text-[#12B76A] mt-1">+{verifiedVolume.toLocaleString()} ㎥</p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-                  <p className="text-[10px] text-slate-500 font-bold uppercase">일일 최대 제한량</p>
-                  <p className="text-base font-black text-slate-800 mt-1">8,000 ㎥</p>
+                <div className="p-3 rounded-[12px] bg-[#F9FAFB] border border-[#E4E7EC]">
+                  <p className="text-[10px] text-[#475467] font-bold uppercase">일일 최대 제한량</p>
+                  <p className="text-[14px] md:text-base font-black text-[#101828] mt-1">8,000 ㎥</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Soil price statistics */}
-          <div className="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+          <div className="mt-4 p-4 rounded-[12px] bg-[#F9FAFB] border border-[#E4E7EC] flex items-center justify-between">
             <div>
-              <span className="text-[10px] text-slate-500 font-bold uppercase block">금월 누적 토사 반입량 연동 흙값 정산액</span>
-              <p className="text-2xl font-black text-emerald-600 mt-1">₩{soilRevenue.toLocaleString()}</p>
+              <span className="text-[10px] text-[#475467] font-bold uppercase block">금월 누적 토사 반입량 연동 흙값 정산액</span>
+              <p className="text-[20px] md:text-2xl font-black text-[#12B76A] mt-1">₩{soilRevenue.toLocaleString()}</p>
             </div>
-            <div className="text-right text-[11px] text-slate-500">
+            <div className="text-right text-[11px] text-[#475467]">
               <div>단가: 8,000원 / ㎥</div>
-              <div className="text-slate-600 font-semibold mt-0.5">정산대장 정상 마감</div>
+              <div className="text-[#101828] font-semibold mt-0.5">정산대장 정상 마감</div>
             </div>
           </div>
         </div>
 
         {/* Dynamic Push Notification Receiver Box */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
+        <div className="dr-card md:p-6 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
               <h2 className="font-extrabold text-sm text-slate-800">실시간 운영 알림 수신함</h2>

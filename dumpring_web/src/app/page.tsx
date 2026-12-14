@@ -1564,7 +1564,7 @@ export default function Home() {
   const isDriverRole = user.role === "driver";
 
   return (
-    <div className={isSiteFullScreenWallboard ? "w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#060a12]" : "p-4 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 md:space-y-8"}>
+    <div className={isSiteFullScreenWallboard ? "w-full min-h-screen md:h-screen md:overflow-hidden overflow-y-auto bg-[#F9FAFB] md:bg-[#060a12]" : "p-5 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 md:space-y-8"}>
       {/* Header with Title & breadcrumbs (풀스크린 관제 대시보드 및 기사 모바일 홈일 때는 상단 콘솔 헤더 숨김) */}
       {!isSiteFullScreenWallboard && !isDriverRole && (
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 border-b border-slate-900 pb-4 md:pb-6">
