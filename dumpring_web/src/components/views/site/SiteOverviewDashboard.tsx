@@ -1450,7 +1450,7 @@ export default function SiteOverviewDashboard({
 
           const realDrivers = (focusedSite ? [focusedSite] : sitesTelemetry)
             .flatMap((s) =>
-              (s.events || [])
+              (s.siteEvents || [])
                 .filter((ev: any) => typeof ev.lat === "number" && typeof ev.lng === "number")
                 .map((ev: any, idx: number) => ({
                   id: `${s.id}-${ev.id || idx}`,
