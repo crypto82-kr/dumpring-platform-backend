@@ -73,6 +73,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   const [activeTickets, setActiveTickets] = useState<any[]>([]);
   const [openJobs, setOpenJobs] = useState<any[]>([]);
   const [myCars, setMyCars] = useState<any[]>([]);
+  const [pricingPolicy, setPricingPolicy] = useState<any>(null);
   const [todaySummary, setTodaySummary] = useState({ count: 0, fare: 0 });
   const [selectedSido, setSelectedSido] = useState("전체");
   const [selectedSigungu, setSelectedSigungu] = useState("전체");
@@ -140,7 +141,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
       }
       const query = `?${params.toString()}`;
 
-      const [ticketsRes, jobsRes, carsRes, histRes] = await Promise.all([
+      const [ticketsRes, jobsRes, carsRes, histRes, policyRes] = await Promise.all([
         fetch(`${baseUrl}/api/dispatch/active-tickets`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
@@ -153,6 +154,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
         fetch(`${baseUrl}/api/dispatch/tickets/history?limit=50&offset=0`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
+        fetch(`${baseUrl}/api/common-codes/pricing-policy`),
       ]);
 
       if (ticketsRes.ok) {
@@ -184,6 +186,9 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
           0
         );
         setTodaySummary({ count: todayItems.length, fare: sumFare });
+      }
+      if (policyRes.ok) {
+        setPricingPolicy(await policyRes.json());
       }
     } catch (e: any) {
       setFeedback({ type: "error", text: e?.message || "배차 정보를 불러오지 못했습니다." });
@@ -415,14 +420,6 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
         <div className="flex items-center gap-1 pl-2">
           <button
             type="button"
-            onClick={handleScanQr}
-            className="p-2 rounded-lg text-[#465FFF] hover:bg-[#465FFF]/10"
-            title="QR 스캔"
-          >
-            <QrCode className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
             onClick={fetchData}
             disabled={isLoading}
             className="p-2 rounded-lg text-[#475467] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5"
@@ -635,11 +632,22 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
           ) : (
             <div className="space-y-3">
               {filteredJobs.map((job) => {
-                const baseFare = Number(job.offered_unit_price || job.fare || 0);
+                const rawFare = Number(job.offered_unit_price || job.fare || 0);
+                const fallbackFare = (() => {
+                  const tariffs = pricingPolicy?.tonnage_tariffs;
+                  if (Array.isArray(tariffs)) {
+                    const found = tariffs.find((t: any) => t.code === (job.truck_type || "T_25"));
+                    if (found?.base_tariff) return Number(found.base_tariff);
+                  }
+                  if (job.truck_type === "T_15") return 180000;
+                  if (job.truck_type === "T_27") return 250000;
+                  return 230000;
+                })();
+                const baseFare = rawFare > 0 ? rawFare : fallbackFare;
                 return (
                   <div
                     key={job.id}
-                    className="p-4 rounded-2xl bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 shadow-sm space-y-3"
+                    className="dr-card space-y-3"
                   >
                     {/* 상단 배지 + 모집 차량 */}
                     <div className="flex items-center justify-between">
@@ -957,25 +965,31 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
                 </div>
               </div>
               <div className="flex items-center justify-between pt-1">
-                <span className="text-slate-500 flex items-center gap-1">
+                <span className="text-[#475467] flex items-center gap-1">
                   <Calendar className="w-3.5 h-3.5" />
                   작업 예정일: {formatWorkDate(selectedJobModal.work_date)}
                 </span>
-                <span className="text-sm font-black text-brand-600">
-                  기본운임 {Number(selectedJobModal.offered_unit_price || selectedJobModal.fare || 0).toLocaleString()}원
+                <span className="text-sm font-black text-[#465FFF]">
+                  기본운임 {Number(selectedJobModal.offered_unit_price || selectedJobModal.fare || 230000).toLocaleString()}원
                 </span>
               </div>
             </div>
 
-            <button
-              type="button"
-              disabled={actionBusyId === selectedJobModal.id}
-              onClick={() => handleAcceptJob(selectedJobModal)}
-              className="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-900 text-sm font-black flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50"
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              {actionBusyId === selectedJobModal.id ? "배차 수락 중..." : "배차 수락하기"}
-            </button>
+            {activeTickets.some((t) => t.status === "DRIVING") ? (
+              <div className="p-3 rounded-[12px] bg-[#F04438]/10 border border-[#F04438]/30 text-[12px] font-bold text-[#F04438] text-center">
+                현재 운행 중(DRIVING)인 배차가 있습니다. 기존 운행을 완료한 후 새 오더를 수락해 주세요.
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={actionBusyId === selectedJobModal.id}
+                onClick={() => handleAcceptJob(selectedJobModal)}
+                className="w-full dr-btn-warning py-3.5 text-[14px] font-black flex items-center justify-center gap-2"
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                {actionBusyId === selectedJobModal.id ? "배차 수락 중..." : "배차 수락하기"}
+              </button>
+            )}
           </div>
         </div>
       )}
