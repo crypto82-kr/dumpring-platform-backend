@@ -680,10 +680,10 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
                 <span>현재 진행 중인 배차가 없습니다.</span>
                 <button
                   type="button"
-                  onClick={() => setActiveTab("search")}
-                  className="text-brand-600 font-bold underline"
+                  onClick={() => setActivePath("/driver/jobs")}
+                  className="text-[#465FFF] font-bold underline"
                 >
-                  공고 검색으로 이동
+                  배차 조회로 이동
                 </button>
               </div>
             ) : (

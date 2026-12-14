@@ -63,19 +63,19 @@ export default function MobileHeader() {
 
   return (
     <>
-      <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 h-14 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 pt-[env(safe-area-inset-top)]">
+      <header className="md:hidden sticky top-0 z-30 relative flex items-center justify-between px-4 h-13 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800">
         {/* Left: Drawer Menu */}
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent("dumpring:toggle-sidebar"))}
-          className="p-2 -ml-2 rounded-lg text-[#101828] dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-colors"
+          className="p-2 -ml-2 rounded-lg text-[#101828] dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 active:scale-95 transition-colors z-10"
           aria-label="메뉴 열기"
         >
           <Menu className="w-6 h-6" />
         </button>
 
-        {/* Center: Flutter AppBar Title */}
-        <span className="text-[16px] font-bold text-[#101828] dark:text-white tracking-tight">
+        {/* Center: Flutter AppBar Title (항상 정중앙 고정) */}
+        <span className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-[#101828] dark:text-white tracking-tight pointer-events-none">
           덤프링
         </span>
 

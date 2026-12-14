@@ -66,8 +66,8 @@ export default function MobileBottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-black border-t border-[#E4E7EC] dark:border-gray-800 pb-[env(safe-area-inset-bottom)]">
-      <div className={`grid ${tabs.length === 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"} h-16`}>
+    <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white dark:bg-black border-t border-[#E4E7EC] dark:border-gray-800">
+      <div className={`grid ${tabs.length === 4 ? "grid-cols-4" : tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"} h-14`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isMenu = tab.path === "#menu";
