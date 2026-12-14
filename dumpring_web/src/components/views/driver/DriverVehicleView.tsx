@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { getApiBaseUrl } from "@/utils/api";
-import { Truck, ShieldCheck, RefreshCw, Plus, Trash2, Edit2, X, AlertCircle } from "lucide-react";
+import { FeedbackPopup } from "@/components/common/FeedbackPopup";
+import { Truck, ShieldCheck, RefreshCw, Plus, Trash2, Edit2, X } from "lucide-react";
 
 function getToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -159,19 +160,7 @@ export function DriverVehicleView() {
         </div>
       </div>
 
-      {feedback && (
-        <div
-          className={`p-3 rounded-[12px] border text-[12px] font-semibold flex items-center gap-2 ${
-            feedback.type === "success"
-              ? "bg-[#12B76A]/10 border-[#12B76A]/30 text-[#12B76A]"
-              : "bg-[#F04438]/10 border-[#F04438]/30 text-[#F04438]"
-          }`}
-        >
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span className="flex-1">{feedback.text}</span>
-          <button type="button" onClick={() => setFeedback(null)}>✕</button>
-        </div>
-      )}
+      <FeedbackPopup feedback={feedback} onClose={() => setFeedback(null)} />
 
       {cars.length === 0 ? (
         <div className="dr-card py-8 text-center text-[12px] text-[#475467]">

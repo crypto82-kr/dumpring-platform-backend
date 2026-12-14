@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { getApiBaseUrl } from "@/utils/api";
 import { callNativeBridge, isNativeApp } from "@/utils/nativeBridge";
+import { FeedbackPopup } from "@/components/common/FeedbackPopup";
 import {
   Truck,
   MapPin,
@@ -430,24 +431,8 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
         </div>
       </div>
 
-      {/* Feedback Banner */}
-      {feedback && (
-        <div
-          className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
-            feedback.type === "success"
-              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-              : feedback.type === "error"
-              ? "bg-rose-50 border-rose-200 text-rose-800"
-              : "bg-blue-50 border-blue-200 text-blue-800"
-          }`}
-        >
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span className="flex-1">{feedback.text}</span>
-          <button type="button" onClick={() => setFeedback(null)} className="font-bold opacity-70">
-            ✕
-          </button>
-        </div>
-      )}
+      {/* Feedback Popup (상단 영역 밀림 방지) */}
+      <FeedbackPopup feedback={feedback} onClose={() => setFeedback(null)} />
 
       {/* ==================== 탭 1: 공고 검색 ==================== */}
       {activeTab === "search" && (
