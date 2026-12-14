@@ -382,7 +382,7 @@ export function DriverDispatchView({ mode = "home", setActivePath }: DriverDispa
   return (
     <div className="space-y-4 animate-fadeIn">
       {/* Flutter AppBar.bottom TabBar 스타일 상단 2탭 ("공고 검색" | "배차 현황") */}
-      <div className="sticky top-14 md:top-0 z-20 -mx-5 sm:-mx-6 md:mx-0 px-4 md:px-0 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 flex items-center justify-between">
+      <div className="sticky top-0 z-20 -mx-5 sm:-mx-6 md:mx-0 px-4 md:px-0 bg-white dark:bg-black border-b border-[#E4E7EC] dark:border-gray-800 flex items-center justify-between">
         <div className="grid grid-cols-2 flex-1">
           <button
             type="button"
